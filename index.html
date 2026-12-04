@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JG Leather — Somu remonts, individuālā somu šūšana un ādas izstrādājumu izgatavošana Rīgā</title>
+  <meta name="description" content="JG Leather Rīgā: somu remonts un restaurācija, individuālā somu šūšana, ādas izstrādājumu izgatavošana pēc pasūtījuma. Ремонт и реставрация сумок, пошив изделий из кожи в Риге. Bespoke leathercraft & bag repair in Riga.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #FAF8F5; /* Light, cheerful background */
+      --card-bg: #FFFFFF;  /* White cards for clean look */
+      --text-main: #121212; /* Dark text for readability */
+      --text-muted: #666666; /* Slightly darker muted text */
+      --accent: #d4a373;   /* Warm leather accent */
+      --accent-dark: #b07d4b;
+      --border: #e0e0e0;   /* Lighter borders */
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: 'Montserrat', sans-serif;
+      line-height: 1.6;
+      font-weight: 300;
+      padding-bottom: 60px;
+      position: relative;
+    }
+
+    /* Full-page background texture from user photo */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('image_2.png'); /* Your full-sized brightened photo */
+      background-size: cover;
+      background-position: center;
+      opacity: 0.07; /* Very subtle texture overlay */
+      z-index: -1;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 60px 20px; /* Increased top padding for hero banner effect */
+    }
+
+    /* Hero / Header Section */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 60px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 40px;
+      background-color: rgba(255, 255, 255, 0.5); /* Semi-transparent background for hero */
+      padding-top: 40px;
+      border-radius: 8px;
+    }
+
+    .avatar-wrapper {
+      width: 190px;
+      height: 190px;
+      border-radius: 50%; /* Full circle for avatar */
+      overflow: hidden;
+      border: 3px solid var(--accent);
+      margin-bottom: 24px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+
+    .avatar-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.2rem; /* Slightly larger hero title */
+      letter-spacing: 2px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .hero .tagline {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--accent-dark);
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+
+    .hero .credentials {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+    }
+
+    /* Sections Shared Styling */
+    section {
+      margin-bottom: 50px;
+      background-color: rgba(255, 255, 255, 0.5);
+      padding: 30px;
+      border-radius: 8px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      letter-spacing: 1.5px;
+      color: var(--accent-dark);
+      margin-bottom: 24px;
+      border-left: 3px solid var(--accent);
+      padding-left: 14px;
+    }
+
+    /* Statement Block */
+    .statement-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 30px;
+      border-radius: 8px;
+      font-size: 1.05rem;
+      color: var(--text-main);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    /* Timeline Section */
+    .timeline {
+      position: relative;
+      border-left: 2px solid var(--border);
+      margin-left: 10px;
+      padding-left: 25px;
+      margin-bottom: 50px;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 35px;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -31px;
+      top: 4px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      border: 2px solid var(--card-bg);
+    }
+
+    .timeline-year {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    .timeline-content h3 {
+      font-size: 1.15rem;
+      color: var(--text-main);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .timeline-content p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* Portfolio Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .gallery-item {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+    }
+
+    .card-image {
+      position: relative;
+      display: block;
+    }
+
+    .card-image img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+    }
+
+    /* No more automatic logo watermark */
+
+    .gallery-info {
+      padding: 20px;
+    }
+
+    .gallery-info h4 {
+      font-size: 1.1rem;
+      color: var(--text-main);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .gallery-info p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.85);
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 90%;
+      max-height: 85vh;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 25px;
+      right: 35px;
+      color: #FFFFFF;
+      font-size: 3rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+
+    .lightbox-close:hover {
+      color: var(--accent);
+    }
+
+    /* Contact & Links */
+    .contact-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 30px;
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    .button-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+      margin-top: 24px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      text-decoration: none;
+      border-radius: 4px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #FFFFFF; /* White text on dark accent button */
+      border: 1px solid var(--accent);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-dark);
+      border-color: var(--accent-dark);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--accent-dark);
+      border: 1px solid var(--accent-dark);
+    }
+
+    .btn-outline:hover {
+      background-color: rgba(212, 163, 115, 0.1);
+    }
+
+    /* Lead Form */
+    .lead-form-divider {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 35px 0 30px;
+    }
+
+    .lead-form {
+      text-align: left;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .lead-form-intro {
+      text-align: center;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background-color: #FFFFFF; /* White form fields */
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 14px 16px;
+      color: var(--text-main);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 300;
+      transition: border-color 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .form-submit-wrap {
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .form-status {
+      margin-top: 16px;
+      font-size: 0.9rem;
+      text-align: center;
+      min-height: 1.3em;
+    }
+
+    /* Services Section */
+    .services-card {
+      max-width: 800px;
+      margin: 60px auto;
+      padding: 40px;
+      font-size: 1rem;
+      line-height: 1.8;
+      background-color: var(--card-bg);
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    .services-card h2 {
+      color: var(--accent-dark);
+      margin-bottom: 20px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 60px;
+      font-size: 0.85rem;
+      color: #999999;
+      letter-spacing: 1px;
+      padding: 20px;
+      background-color: rgba(255, 255, 255, 0.5);
+      border-radius: 8px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Final Logo in Bottom Right */
+    .site-logo-footer {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 80px;
+      height: auto;
+      opacity: 0.7;
+      z-index: -1;
+    }
+
+    @media (max-width: 768px) {
+      .container { padding: 40px 20px; }
+      .hero { padding-top: 30px; padding-bottom: 30px; margin-bottom: 40px; }
+      .hero h1 { font-size: 2.6rem; }
+      .avatar-wrapper { width: 160px; height: 160px; margin-bottom: 16px; }
+      section { padding: 20px; margin-bottom: 40px; }
+      .section-title { font-size: 1.6rem; margin-bottom: 20px; }
+      .statement-card { padding: 20px; }
+      .timeline { padding-left: 20px; margin-left: 5px; }
+      .timeline-item { margin-bottom: 25px; }
+      .timeline-dot { left: -26px; }
+      .button-group { flex-direction: column; gap: 10px; }
+      .btn { width: 100%; text-align: center; padding: 12px 20px; }
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+      .contact-card { padding: 20px; }
+      .services-card { padding: 25px; margin: 40px auto; }
+      .services-card h2 { font-size: 1.6rem; }
+      .footer { margin-top: 40px; }
+      .site-logo-footer { width: 60px; bottom: 10px; right: 10px; }
+    }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "JG Leather",
+  "url": "https://jgleather.lv",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Riga",
+    "addressCountry": "LV"
+  },
+  "description": "Ādas izstrādājumu izgatavošana pēc pasūtījuma un somu restaurācija Rīgā. Пошив изделий из кожи на заказ и реставрация сумок в Риге. Bespoke leathercraft and luxury bag restoration in Riga.",
+  "knowsLanguage": ["lv", "ru", "en"],
+  "keywords": "ādas izstrādājumi, somu remonts Rīga, ādas jostas, изделия из кожи, реставрация сумок Рига, bespoke leathercraft, bag restoration Riga"
+}
+</script>
+</head>
+<body>
+
+<!-- Final Logo in Bottom Right as decoration -->
+<img src="image_2.png" alt="JG Leather Logo" class="site-logo-footer">
+
+<div class="container">
+    
+    <!-- Hero / Header -->
+    <header class="hero">
+      <div class="avatar-wrapper">
+        <img src="avatar.jpg" alt="Jaroslavs Gavars">
+      </div>
+      <h1>JAROSLAVS GAVARS</h1>
+      <div class="tagline">JG Leather &bull; Bespoke Leathercraft</div>
+      <div class="credentials">
+        Riga, Latvia &bull; Certified Artisan
+      </div>
+    </header>
+
+    <!-- Artisan Statement -->
+    <section>
+      <h2 class="section-title">Artisan Statement</h2>
+      <div class="statement-card">
+        <p>
+          I craft leather goods grounded in architectural durability, structural integrity, and uncompromising artisanal standards. My approach combines industrial machinery precision with meticulous bench detailing — from reinforced stress joints to dense, glass-smooth edge finishing.
+        </p>
+        <p>
+          Each piece is engineered for generational longevity: premium vegetable-tanned hides, supple lambskin, and bridle grades selected for aging character, assembled to maintain form and poise across decades of use.
+        </p>
+      </div>
+    </section>
+
+    <!-- Timeline / Track Record -->
+    <section>
+      <h2 class="section-title">Experience & Milestones</h2>
+      <div class="timeline">
+        
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2021 — PRESENT</div>
+          <div class="timeline-content">
+            <h3>Founder & Master Craftsman &bull; JG Leather</h3>
+            <p>Officially registered independent artisan brand (NACE 1512). Complex pattern drafting from scratch, bespoke structural commissions, and small-batch production of luxury travel and lifestyle goods.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2022 — PRESENT</div>
+          <div class="timeline-content">
+            <h3>Upholstery & Ergonomic Seating Restoration</h3>
+            <p>Professional training and execution of fine upholstery: structural restoration, leather tensioning, and bespoke re-trimming of ergonomic office seating and executive furniture.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2014 — PRESENT</div>
+          <div class="timeline-content">
+            <h3>Bespoke Leathercraft, Traditional Hand Stitching & Pattern Making</h3>
+            <p>Over a decade of dedicated leathercraft practice: geometric pattern drafting from raw concept, traditional two-needle saddle stitching, and fine edge finishing. Expert integration of manual benchwork with specialized heavy-duty industrial machinery for structural durability.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2014 — 2023</div>
+          <div class="timeline-content">
+            <h3>Industrial Heavy Stitching & Marine Fabrication</h3>
+            <p>Practical mastery of heavy-duty industrial sewing under extreme durability standards: manufacturing certified heavy lifting slings, custom canvas covers for lifeboats, fast rescue crafts (FRC), winches, and marine equipment. Confident handling of vast acreage of heavy canvas, heavy sailcloth, high-tensile webbing, and load-bearing hardware.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    
+    <!-- Portfolio Gallery -->
+    <section style="margin-top: 60px;">
+      <h2 class="section-title">Selected Works</h2>
+      <div class="gallery-grid">
+        
+        <div class="gallery-item">
+          <div class="card-image">
+            <img src="work-1.jpg" alt="Artisan Leather Toiletry Bag">
+          </div>
+          <div class="gallery-info">
+            <h4>Bespoke Toiletry Bag / Dopp Kit</h4>
+            <p>Deep green supple lambskin, rich suede lining, dual-zip access, ergonomic grab handle, and custom embossed maker's mark.</p>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <div class="card-image">
+            <img src="work-2.jpg" alt="Artisan Shoulder Tote">
+          </div>
+          <div class="gallery-info">
+            <h4>Bespoke Shoulder Shopper</h4>
+            <p>Supple full-grain leather, ergonomic shoulder strap, and generous everyday capacity.</p>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <div class="card-image">
+            <img src="work-3.jpg" alt="Leather Sling / Bodypack">
+          </div>
+          <div class="gallery-info">
+            <h4>Ergonomic Leather Sling</h4>
+            <p>Heavy-duty construction, calibrated load-bearing strap, and practical utility.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <h2 class="section-title">Inquiries & Contact</h2>
+      <div class="contact-card">
+        <p style="color: var(--text-main); font-size: 1.2rem; font-weight: 600; margin-bottom: 8px;">Direct Commissions & Inquiries</p>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">
+          Riga, Latvia &bull; Open for bespoke projects and international delivery.
+        </p>
+        
+        <div class="button-group">
+          <a href="https://www.instagram.com/jg_leather/" target="_blank" rel="noopener" class="btn btn-primary">Instagram Portfolio</a>
+          <a href="mailto:jaroslav.gavars@gmail.com" class="btn btn-outline">Send Email</a>
+          <a href="https://wa.me/37120307655?text=Hello!%20I%20am%20writing%20from%20jgleather.lv%20regarding%20a%20leathercraft%20inquiry." target="_blank" rel="noopener" class="btn btn-outline">WhatsApp</a>
+        </div>
+
+        <hr class="lead-form-divider">
+
+        <p class="lead-form-intro">
+          Leave a direct request below / Atstājiet pieprasījumu / Оставьте заявку:
+        </p>
+
+        <form id="jgLeadForm" class="lead-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="jgName">Name / Vārds / Имя *</label>
+              <input type="text" id="jgName" name="name" required placeholder="Your name">
+            </div>
+            <div class="form-group">
+              <label for="jgContact">WhatsApp, Phone or Email *</label>
+              <input type="text" id="jgContact" name="contact" required placeholder="+371 20000000 or email">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="jgService">Inquiry Type / Pakalpojums / Услуга</label>
+            <select id="jgService" name="service">
+              <option value="Bespoke Commission / Индивидуальный пошив">Bespoke Commission / Individuāls pasūtījums / Индивидуальный пошив</option>
+              <option value="Bag Restoration & Repair / Реставрация и ремонт">Bag Restoration & Repair / Somu restaurācija / Реставрация и ремонт</option>
+              <option value="General Inquiry / Другой вопрос">General Inquiry / Cits jautājums / Другой вопрос</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="jgMessage">Project Details / Apraksts / Описание *</label>
+            <textarea id="jgMessage" name="message" required placeholder="Dimensions, leather preferences, or repair details..."></textarea>
+          </div>
+
+          <div class="form-submit-wrap">
+            <button type="submit" id="jgSubmitBtn" class="btn btn-primary">Send Inquiry / Nosūtīt / Отправить</button>
+          </div>
+
+          <p id="jgFormStatus" class="form-status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-card">
+      <h2>Pakalpojumi Latvijā / Услуги в Риге / Services</h2>
+      <p><strong>LV:</strong> Individuālā somu šūšana un ādas izstrādājumu izgatavošana pēc pasūtījuma (somas, jostas, maki, aksesuāri). Profesionāls somu remonts un luksusa ādas somu restaurācija Latvijā.</p>
+      <p><strong>RU:</strong> Индивидуальный пошив сумок и изготовление изделий из натуральной кожи на заказ (сумки, ремни, кошельки). Ремонт и реставрация кожаных сумок в Риге.</p>
+      <p><strong>EN:</strong> Bespoke leathercraft, custom leather bags and accessories, luxury leather bag repair and restoration in Latvia.</p>
+    </section>
+
+    <footer class="footer">
+      &copy; 2026 JG Leather. All rights reserved.
+    </footer>
+
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <span class="lightbox-close" aria-label="Close">&times;</span>
+    <img id="lightbox-img" src="" alt="">
+  </div>
+
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxClose = document.querySelector('.lightbox-close');
+
+    document.querySelectorAll('.card-image img').forEach(img => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.dataset.full || img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.add('active');
+        lightbox.setAttribute('aria-hidden', 'false');
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove('active');
+      lightbox.setAttribute('aria-hidden', 'true');
+      lightboxImg.src = '';
+    }
+
+    lightboxClose.addEventListener('click', closeLightbox);
+
+    lightbox.addEventListener('click', e => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+        closeLightbox();
+      }
+    });
+
+    // Google Sheets Lead Form Integration
+    (function() {
+      const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw9XoIrrplIeU1ygGT11zO83InJHR1j3k9KaDD6Xubr-k421aKMO0dpYUNuCunQdeSrGw/exec";
+      const form = document.getElementById("jgLeadForm");
+      const btn = document.getElementById("jgSubmitBtn");
+      const status = document.getElementById("jgFormStatus");
+
+      if (!form) return;
+
+      form.addEventListener("submit", function(e) {
+        e.preventDefault();
+        btn.disabled = true;
+        status.style.color = "#999999";
+        status.textContent = "Sending... / Nosūtīšana... / Отправка...";
+
+        const payload = {
+          name: document.getElementById("jgName").value.trim(),
+          contact: document.getElementById("jgContact").value.trim(),
+          service: document.getElementById("jgService").value,
+          message: document.getElementById("jgMessage").value.trim()
+        };
+
+        fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify(payload)
+        })
+        .then(function() {
+          status.style.color = "#81c784";
+          status.textContent = "Thank you! Request saved. / Paldies! Pieprasījums nosūtīts. / Спасибо! Заявка сохранена.";
+          form.reset();
+        })
+        .catch(function() {
+          status.style.color = "#e57373";
+          status.textContent = "Error sending. Please use WhatsApp or Email above.";
+        })
+        .finally(function() {
+          btn.disabled = false;
+        });
+      });
+    })();
+  </script>
+
+</body>
+</html>
