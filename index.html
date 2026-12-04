@@ -42,9 +42,9 @@
       position: fixed;
       inset: 0;
       background-color: var(--bg-color);
-      background-image: url('image_2_mobile.png');
+      background-image: url('image_2.png');
       background-size: cover;
-      background-position: center 10%;
+      background-position: center 25%;
       background-repeat: no-repeat;
       z-index: 0;
       pointer-events: none;
@@ -475,11 +475,11 @@
 
     @media (max-width: 768px) {
       body::before {
-        background-size: 100% auto;
-        background-position: center 75%;
+        background-image: url('image_2_mobile.png');
+        background-size: 140% auto;
+        background-position: center 15%;
       }
     }
-
     @media (max-width: 640px) {
       .container { padding: 24px 14px; }
       .hero { padding: 24px 16px; margin-bottom: 28px; }
