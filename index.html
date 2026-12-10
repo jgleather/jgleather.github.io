@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JG Leather — Somu remonts, individuālā somu šūšana un ādas izstrādājumu izgatavošana Rīgā</title>
+  <meta name="description" content="JG Leather Rīgā: somu remonts un restaurācija, individuālā somu šūšana, ādas izstrādājumu izgatavošana pēc pasūtījuma. Ремонт и реставрация сумок, пошив изделий из кожи в Риге. Bespoke leathercraft & bag repair in Riga.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #FAF8F5;
+      --card-bg: #FFFFFF;
+      --text-main: #181715;
+      --text-muted: #524E4A;
+      --accent: #C88A4B;
+      --accent-dark: #9E652B;
+      --border: #E2D9CE;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: 'Montserrat', sans-serif;
+      line-height: 1.6;
+      font-weight: 400;
+      padding-bottom: 60px;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    /* Фиксированный задний фон для десктопа и мобильных */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-color: var(--bg-color);
+      background-image: url('image_2.jpeg');
+      background-size: 100% auto;
+      background-position: center 30%;
+      background-repeat: no-repeat;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 48px 20px;
+    }
+
+    /* Hero / Header Section */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 44px;
+      border: 1px solid var(--border);
+      padding: 36px 24px;
+      background-color: rgba(255, 255, 255, 0.72);
+      border-radius: 8px;
+      box-shadow: 0 10px 28px rgba(24, 23, 21, 0.11);
+    }
+
+    .avatar-wrapper {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--accent);
+      margin-bottom: 20px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.11);
+    }
+
+    .avatar-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      letter-spacing: 2px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .hero .tagline {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--accent-dark);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .hero .credentials {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+    }
+
+    /* Sections Shared Styling */
+    section {
+      width: 100%;
+      margin-bottom: 40px;
+      background-color: rgba(255, 255, 255, 0.72);
+      padding: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 28px rgba(24, 23, 21, 0.11);
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.95rem;
+      letter-spacing: 1.2px;
+      color: var(--accent-dark);
+      margin-bottom: 20px;
+      border-left: 3px solid var(--accent);
+      padding-left: 14px;
+    }
+
+    /* Statement Block */
+    .statement-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 24px;
+      border-radius: 6px;
+      font-size: 1rem;
+      color: var(--text-main);
+    }
+
+    .statement-card p {
+      margin-bottom: 14px;
+    }
+
+    .statement-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Timeline Section */
+    .timeline {
+      position: relative;
+      border-left: 2px solid var(--accent);
+      margin-left: 10px;
+      padding-left: 24px;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 26px;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -31px;
+      top: 4px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      border: 2px solid var(--card-bg);
+    }
+
+    .timeline-year {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    .timeline-content h3 {
+      font-size: 1.08rem;
+      color: var(--text-main);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .timeline-content p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Portfolio Gallery — ровно 3 карточки в ряд на десктопе */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .gallery-item {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 10px 20px rgba(24, 23, 21, 0.11);
+    }
+
+    .card-image {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 205px;
+      padding: 10px;
+      background-color: #F5F1EB;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-image img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: 4px;
+      cursor: zoom-in;
+    }
+
+    .gallery-info {
+      padding: 14px 16px;
+      flex: 1;
+    }
+
+    .gallery-info h4 {
+      font-size: 1rem;
+      color: var(--text-main);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .gallery-info p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Pricing & Custom Order Stages */
+    .jg-lead,
+    .jg-note {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+    }
+
+    .jg-subhead {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      color: var(--text-main);
+      margin: 22px 0 8px;
+      font-weight: 600;
+    }
+
+    .jg-table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background-color: var(--card-bg);
+    }
+
+    .jg-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+      font-size: 0.88rem;
+    }
+
+    .jg-table th,
+    .jg-table td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .jg-table th {
+      background-color: #F5F1EB;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .jg-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .jg-price {
+      white-space: nowrap;
+      font-weight: 600;
+      color: var(--accent-dark);
+    }
+
+    .jg-footnotes {
+      margin: 16px 0 0;
+      padding-left: 20px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .jg-footnotes li + li {
+      margin-top: 6px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.75);
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 92%;
+      max-height: 88vh;
+      object-fit: contain;
+      border-radius: 6px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      color: #FFFFFF;
+      font-size: 2.6rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .lightbox-close:hover {
+      color: var(--accent);
+    }
+
+    /* Contact & Links */
+    .contact-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 26px;
+      border-radius: 6px;
+      text-align: center;
+    }
+
+    .button-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      text-decoration: none;
+      border-radius: 4px;
+      font-weight: 600;
+      transition: all 0.25s ease;
+      cursor: pointer;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      border: 1px solid var(--accent);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-dark);
+      border-color: var(--accent-dark);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-outline {
+      background-color: #FFFFFF;
+      color: var(--accent-dark);
+      border: 1px solid var(--accent-dark);
+    }
+
+    .btn-outline:hover {
+      background-color: rgba(200, 138, 75, 0.11);
+    }
+
+    /* Lead Form */
+    .lead-form-divider {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 30px 0 24px;
+    }
+
+    .lead-form {
+      text-align: left;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .lead-form-intro {
+      text-align: center;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background-color: #FFFFFF;
+      border: 1px solid #CFC5B8;
+      border-radius: 4px;
+      padding: 12px 14px;
+      color: var(--text-main);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 400;
+      transition: border-color 0.25s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 105px;
+    }
+
+    .form-submit-wrap {
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .form-status {
+      margin-top: 14px;
+      font-size: 0.88rem;
+      text-align: center;
+      min-height: 1.3em;
+      font-weight: 500;
+    }
+
+    /* Services Section */
+    .services-card h2 {
+      color: var(--accent-dark);
+      margin-bottom: 16px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem;
+    }
+
+    .services-card p {
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+
+    .services-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      padding: 16px 20px;
+      background-color: rgba(255, 255, 255, 0.72);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    @media (max-width: 860px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      body::before {
+        background-image: url('image_2_mobile.png');
+        background-size: 100% auto;
+        background-position: center 30%;
+      }
+    }
+    @media (max-width: 640px) {
+      .container { padding: 24px 14px; }
+      .hero { padding: 24px 16px; margin-bottom: 28px; }
+      .hero h1 { font-size: 2.3rem; }
+      .avatar-wrapper { width: 140px; height: 140px; }
+      section { padding: 18px 16px; margin-bottom: 28px; }
+      .section-title { font-size: 1.6rem; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .card-image { height: 220px; }
+      .button-group { flex-direction: column; }
+      .btn { width: 100%; text-align: center; }
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+      .contact-card { padding: 18px 14px; }
+      .jg-subhead { font-size: 1.25rem; }
+      .jg-table th, .jg-table td { padding: 10px 12px; }
+    }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "JG Leather",
+  "url": "https://jgleather.lv",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Riga",
+    "addressCountry": "LV"
+  },
+  "description": "Ādas izstrādājumu izgatavošana pēc pasūtījuma un somu restaurācija / Пошив изделий из кожи на заказ и реставрация сумок / Bespoke leathercraft and luxury bag restoration in Riga.",
+  "knowsLanguage": ["lv", "ru", "en"],
+  "keywords": "ādas izstrādājumi, somu remonts Rīga, ādas jostas, изделия из кожи, реставрация сумок Рига, bespoke leathercraft, bag restoration Riga"
+}
+</script>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Hero / Header -->
+    <header class="hero">
+      <div class="avatar-wrapper">
+        <img src="avatar.jpg" alt="Jaroslavs Gavars">
+      </div>
+      <h1>JAROSLAVS GAVARS</h1>
+      <div class="tagline">JG Leather &bull; Bespoke Leathercraft</div>
+      <div class="credentials">
+        Riga, Latvia &bull; Certified Artisan
+      </div>
+    </header>
+
+    <!-- Artisan Statement -->
+    <section>
+      <h2 class="section-title">Artisan Statement</h2>
+      <div class="statement-card">
+        <p>
+          I craft leather goods grounded in architectural durability, structural integrity, and uncompromising artisanal standards. My approach combines industrial machinery precision with meticulous bench detailing — from reinforced stress joints to dense, glass-smooth edge finishing.
+        </p>
+        <p>
+          Each piece is engineered for generational longevity: premium vegetable-tanned hides, supple lambskin, and bridle grades selected for aging character, assembled to maintain form and poise across decades of use.
+        </p>
+      </div>
+    </section>
+
+    <!-- Timeline / Track Record -->
+    <section>
+      <h2 class="section-title">Experience & Milestones</h2>
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2021 — PRESENT</div>
+          <div class="timeline-content">
+            <h3>Founder & Master Craftsman &bull; JG Leather</h3>
+            <p>Officially registered independent artisan brand (NACE 1512). Complex pattern drafting from scratch, bespoke structural commissions, and small-batch production of luxury travel and lifestyle goods.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2022 — PRESENT</div>
+          <div class="timeline-content">
+            <h3>Upholstery & Ergonomic Seating Restoration</h3>
+            <p>Professional training and execution of fine upholstery: structural restoration, leather tensioning, and bespoke re-trimming of ergonomic office seating and executive furniture.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2014 — PRESENT</div>
+          <div class="timeline-content">
+            <h3>Bespoke Leathercraft, Traditional Hand Stitching & Pattern Making</h3>
+            <p>Over a decade of dedicated leathercraft practice: geometric pattern drafting from raw concept, traditional two-needle saddle stitching, and fine edge finishing. Expert integration of manual benchwork with specialized heavy-duty industrial machinery for structural durability.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2014 — 2023</div>
+          <div class="timeline-content">
+            <h3>Industrial Heavy Stitching & Marine Fabrication</h3>
+            <p>Practical mastery of heavy-duty industrial sewing under extreme durability standards: manufacturing certified heavy lifting slings, custom canvas covers for lifeboats, fast rescue crafts (FRC), winches, and marine equipment. Confident handling of vast acreage of heavy canvas, heavy sailcloth, high-tensile webbing, and load-bearing hardware.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Portfolio Gallery -->
+    <section>
+      <h2 class="section-title">Selected Works</h2>
+      <div class="gallery-grid">
+
+        <div class="gallery-item">
+          <div class="card-image">
+            <img src="work-1.jpg" alt="Artisan Leather Toiletry Bag">
+          </div>
+          <div class="gallery-info">
+            <h4>Bespoke Toiletry Bag / Dopp Kit</h4>
+            <p>Deep green supple lambskin, rich suede lining, dual-zip access, ergonomic grab handle, and custom embossed maker's mark.</p>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <div class="card-image">
+            <img src="work-2.jpg" alt="Artisan Shoulder Tote">
+          </div>
+          <div class="gallery-info">
+            <h4>Bespoke Shoulder Shopper</h4>
+            <p>Supple full-grain leather, ergonomic shoulder strap, and generous everyday capacity.</p>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <div class="card-image">
+            <img src="work-3.jpg" alt="Leather Sling / Bodypack">
+          </div>
+          <div class="gallery-info">
+            <h4>Ergonomic Leather Sling</h4>
+            <p>Heavy-duty construction, calibrated load-bearing strap, and practical utility.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Pricing & Custom Order Stages Section -->
+    <section id="jg-pricing" class="jg-pricing-section">
+      <h2 class="section-title">Estimated Pricing &amp; Custom Order Stages</h2>
+      <p class="jg-lead">
+        Every piece is built with saddle stitching, edge finishing, and hardware selected for real daily use.
+        Final pricing depends on hide selection, structural complexity, and whether a proven pattern already exists.
+      </p>
+
+      <h3 class="jg-subhead">1. Base Pricing by Proven Patterns (“from X €”)</h3>
+      <p class="jg-note">
+        Base prices cover leather, hardware, and assembly from an existing workshop pattern with no pattern-drafting fee.
+        Final price increases with leather grade, full leather lining, extra compartments, embossing, or upgraded hardware.
+      </p>
+
+      <div class="jg-table-scroll">
+        <table class="jg-table">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Starting Price</th>
+              <th>Base Specification</th>
+              <th>What Increases Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Wallets &amp; Cardholders</strong></td>
+              <td class="jg-price">from €65</td>
+              <td>Core layout, hand saddle stitch, finished edges</td>
+              <td>Leather lining, extra card/coin slots, embossing</td>
+            </tr>
+            <tr>
+              <td><strong>Thigh &amp; Belt Bags</strong></td>
+              <td class="jg-price">from €160</td>
+              <td>Core silhouette, strap mounts, durable hardware</td>
+              <td>Wet-molded volume, quick-release buckles, reinforced structure</td>
+            </tr>
+            <tr>
+              <td><strong>Crossbody &amp; Shoulder Bags</strong></td>
+              <td class="jg-price">from €250</td>
+              <td>Main compartment, adjustable strap, standard closure</td>
+              <td>Complex flap geometry, interior pockets, zippers, padding</td>
+            </tr>
+            <tr>
+              <td><strong>Backpacks</strong></td>
+              <td class="jg-price">from €400</td>
+              <td>Main compartment, shoulder straps, reinforced stress points</td>
+              <td>Structured back panel, laptop sleeve, multi-pocket layout</td>
+            </tr>
+            <tr>
+              <td><strong>Briefcases &amp; Work Bags</strong></td>
+              <td class="jg-price">from €600</td>
+              <td>Structured frame, top handle, shoulder strap, divider</td>
+              <td>Multiple compartments, heavy-duty locks, full leather lining</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="jg-subhead">2. Pattern Drafting &amp; Prototype Build</h3>
+      <p class="jg-note">
+        Applies when building a new design from scratch or modifying dimensions and layout for a custom brief.
+      </p>
+
+      <div class="jg-table-scroll">
+        <table class="jg-table">
+          <thead>
+            <tr>
+              <th>Stage / Line Item</th>
+              <th>Range</th>
+              <th>Scope &amp; Terms</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Pattern Drafting</strong></td>
+              <td class="jg-price">€20 – €150</td>
+              <td>
+                Drafting and pattern making to specified dimensions and construction details
+                (€20–€35 small goods, €40–€70 wallets/simple bags, €75–€110 structured/molded bags,
+                €110–€150 backpacks and briefcases). Paper bench templates are priced lower; digitized vector/CAD patterns
+                with seam allowances and stitch marks sit in the upper part of each range. Paid patterns stay on file for repeat orders without re-drafting fees.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Prototype Build</strong></td>
+              <td class="jg-price">€20 – €300</td>
+              <td>
+                Working test sample made from offcuts/scrap materials to verify fit, seam thickness, and ergonomics
+                before cutting primary hide (€20–€40 simple part/form, €40–€135 wallet/bag, €135–€300 backpack/briefcase).
+                Sample handover or workshop retention is agreed in the order brief.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <ul class="jg-footnotes">
+        <li><strong>Confirmed Quote:</strong> Finalized in a written order brief (spec sheet) before work begins.</li>
+        <li><strong>Shipping:</strong> Parcel locker across Latvia and the Baltics; international shipping quoted separately.</li>
+      </ul>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <h2 class="section-title">Inquiries & Contact</h2>
+      <div class="contact-card">
+        <p style="color: var(--text-main); font-size: 1.15rem; font-weight: 600; margin-bottom: 6px;">Direct Orders & Inquiries</p>
+        <p style="color: var(--text-muted); font-size: 0.92rem;">
+          Riga, Latvia &bull; Open for bespoke projects and international delivery.
+        </p>
+
+        <div class="button-group">
+          <a href="https://www.instagram.com/jg_leather/" target="_blank" rel="noopener" class="btn btn-primary">Instagram Portfolio</a>
+          <a href="mailto:jaroslav.gavars@gmail.com" class="btn btn-outline">Send Email</a>
+          <a href="https://wa.me/37120307655?text=Hello!%20I%20am%20writing%20from%20jgleather.lv%20regarding%20a%20leathercraft%20inquiry." target="_blank" rel="noopener" class="btn btn-outline">WhatsApp</a>
+        </div>
+
+        <hr class="lead-form-divider">
+
+        <p class="lead-form-intro">
+          Leave a direct request below / Atstājiet pieprasījumu / Оставьте заявку:
+        </p>
+
+        <form id="jgLeadForm" class="lead-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="jgName">Name / Vārds / Имя *</label>
+              <input type="text" id="jgName" name="name" required placeholder="Your name">
+            </div>
+            <div class="form-group">
+              <label for="jgContact">WhatsApp, Phone or Email *</label>
+              <input type="text" id="jgContact" name="contact" required placeholder="+371 20000000 or email">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="jgService">Inquiry Type / Pakalpojums / Услуга</label>
+            <select id="jgService" name="service">
+              <option value="Bespoke Commission / Индивидуальный пошив">Bespoke Order / Individuāls pasūtījums / Индивидуальный пошив</option>
+              <option value="Bag Restoration & Repair / Реставрация и ремонт">Bag Restoration & Repair / Somu restaurācija / Реставрация и ремонт</option>
+              <option value="General Inquiry / Другой вопрос">General Inquiry / Cits jautājums / Другой вопрос</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="jgMessage">Project Details / Apraksts / Описание *</label>
+            <textarea id="jgMessage" name="message" required placeholder="Dimensions, leather preferences, or repair details..."></textarea>
+          </div>
+
+          <div class="form-submit-wrap">
+            <button type="submit" id="jgSubmitBtn" class="btn btn-primary">Send Inquiry / Nosūtīt / Отправить</button>
+          </div>
+
+          <p id="jgFormStatus" class="form-status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-card">
+      <h2>Pakalpojumi / Услуги / Services</h2>
+      <p><strong>LV:</strong> Individuālā somu šūšana un ādas izstrādājumu izgatavošana pēc pasūtījuma (somas, jostas, maki, aksesuāri). Profesionāls somu remonts un luksusa ādas somu restaurācija </p>
+      <p><strong>RU:</strong> Индивидуальный пошив сумок и изготовление изделий из натуральной кожи на заказ (сумки, ремни, кошельки). Ремонт и реставрация кожаных сумок </p>
+      <p><strong>EN:</strong> Bespoke leathercraft, custom leather bags and accessories, luxury leather bag repair and restoration </p>
+    </section>
+
+    <footer class="footer">
+      &copy; 2026 JG Leather. All rights reserved.
+    </footer>
+
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <span class="lightbox-close" aria-label="Close">&times;</span>
+    <img id="lightbox-img" src="" alt="">
+  </div>
+
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxClose = document.querySelector('.lightbox-close');
+
+    document.querySelectorAll('.card-image img').forEach(img => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.dataset.full || img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.add('active');
+        lightbox.setAttribute('aria-hidden', 'false');
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove('active');
+      lightbox.setAttribute('aria-hidden', 'true');
+      lightboxImg.src = '';
+    }
+
+    lightboxClose.addEventListener('click', closeLightbox);
+
+    lightbox.addEventListener('click', e => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+        closeLightbox();
+      }
+    });
+
+    // Google Sheets Lead Form Integration
+    (function() {
+      const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw9XoIrrplIeU1ygGT11zO83InJHR1j3k9KaDD6Xubr-k421aKMO0dpYUNuCunQdeSrGw/exec";
+      const form = document.getElementById("jgLeadForm");
+      const btn = document.getElementById("jgSubmitBtn");
+      const status = document.getElementById("jgFormStatus");
+
+      if (!form) return;
+
+      form.addEventListener("submit", function(e) {
+        e.preventDefault();
+        btn.disabled = true;
+        status.style.color = "#524E4A";
+        status.textContent = "Sending... / Nosūtīšana... / Отправка...";
+
+        const payload = {
+          name: document.getElementById("jgName").value.trim(),
+          contact: document.getElementById("jgContact").value.trim(),
+          service: document.getElementById("jgService").value,
+          message: document.getElementById("jgMessage").value.trim()
+        };
+
+        fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify(payload)
+        })
+        .then(function() {
+          status.style.color = "#2E7D32";
+          status.textContent = "Thank you! Request saved. / Paldies! Pieprasījums nosūtīts. / Спасибо! Заявка сохранена.";
+          form.reset();
+        })
+        .catch(function() {
+          status.style.color = "#C62828";
+          status.textContent = "Error sending. Please use WhatsApp or Email above.";
+        })
+        .finally(function() {
+          btn.disabled = false;
+        });
+      });
+    })();
+  </script>
+
+</body>
+</html>
