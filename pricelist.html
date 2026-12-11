@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JG Leather — Workshop Price List / Darbnīcas cenrādis / Прайс-лист мастерской</title>
+  <meta name="description" content="Full workshop price list for JG Leather in Riga: bespoke leather bags, custom pockets, lining, zipper replacement, edge painting, and bag restoration (EN / LV / RU).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #FAF8F5;
+      --card-bg: #FFFFFF;
+      --text-main: #181715;
+      --text-muted: #524E4A;
+      --accent: #C88A4B;
+      --accent-dark: #9E652B;
+      --border: #E2D9CE;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: 'Montserrat', sans-serif;
+      line-height: 1.6;
+      font-weight: 400;
+      padding-bottom: 60px;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-color: var(--bg-color);
+      background-image: url('image_2.jpeg');
+      background-size: 100% auto;
+      background-position: center 30%;
+      background-repeat: no-repeat;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    /* Top Navigation Bar */
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding: 14px 20px;
+      background-color: rgba(255, 255, 255, 0.82);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: 0 6px 18px rgba(24, 23, 21, 0.08);
+    }
+
+    .nav-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1.3px;
+      text-decoration: none;
+      border-radius: 4px;
+      font-weight: 600;
+      transition: all 0.25s ease;
+      cursor: pointer;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      border: 1px solid var(--accent);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-dark);
+      border-color: var(--accent-dark);
+    }
+
+    .btn-outline {
+      background-color: #FFFFFF;
+      color: var(--accent-dark);
+      border: 1px solid var(--accent-dark);
+    }
+
+    .btn-outline:hover {
+      background-color: rgba(200, 138, 75, 0.11);
+    }
+
+    /* Page Header */
+    .page-header {
+      text-align: center;
+      margin-bottom: 36px;
+      padding: 32px 24px;
+      background-color: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: 0 10px 28px rgba(24, 23, 21, 0.11);
+    }
+
+    .page-header h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.6rem;
+      letter-spacing: 1.5px;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .page-header .subtitle {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--accent-dark);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .page-header p {
+      max-width: 760px;
+      margin: 0 auto;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Sections */
+    section {
+      width: 100%;
+      margin-bottom: 34px;
+      background-color: rgba(255, 255, 255, 0.78);
+      padding: 26px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 28px rgba(24, 23, 21, 0.11);
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.75rem;
+      letter-spacing: 1px;
+      color: var(--accent-dark);
+      margin-bottom: 10px;
+      border-left: 3px solid var(--accent);
+      padding-left: 14px;
+    }
+
+    .section-note {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .jg-table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background-color: var(--card-bg);
+    }
+
+    .jg-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+      font-size: 0.88rem;
+    }
+
+    .jg-table th,
+    .jg-table td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .jg-table th {
+      background-color: #F5F1EB;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .jg-table tbody tr:nth-child(even) {
+      background-color: #FAF8F5;
+    }
+
+    .jg-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .jg-price {
+      white-space: nowrap;
+      font-weight: 600;
+      color: var(--accent-dark);
+      text-align: right;
+    }
+
+    .jg-table th:last-child {
+      text-align: right;
+    }
+
+    .item-sub {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 400;
+      margin-top: 2px;
+    }
+
+    /* Terms & Bottom CTA */
+    .terms-box {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      padding: 18px 20px;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .terms-box p + p {
+      margin-top: 8px;
+    }
+
+    .bottom-nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      padding: 16px 20px;
+      background-color: rgba(255, 255, 255, 0.78);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    @media (max-width: 768px) {
+      body::before {
+        background-image: url('image_2_mobile.png');
+        background-size: 100% auto;
+        background-position: center 30%;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 20px 14px; }
+      .top-nav { flex-direction: column; align-items: stretch; text-align: center; }
+      .nav-actions { flex-direction: column; }
+      .btn { width: 100%; text-align: center; }
+      .page-header { padding: 22px 16px; }
+      .page-header h1 { font-size: 2rem; }
+      section { padding: 18px 14px; }
+      .section-title { font-size: 1.45rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Top Navigation -->
+  <nav class="top-nav" aria-label="Primary">
+    <a href="index.html" class="nav-brand">JG LEATHER</a>
+    <div class="nav-actions">
+      <a href="index.html" class="btn btn-outline">&larr; Back to Home / Uz sākumlapu / На главную</a>
+      <a href="index.html#contact" class="btn btn-primary">Send Inquiry / Pieteikties / Заказать</a>
+    </div>
+  </nav>
+
+  <!-- Page Title -->
+  <header class="page-header">
+    <h1>Workshop Price List</h1>
+    <div class="subtitle">Darbnīcas cenrādis &bull; Прайс-лист мастерской (EN / LV / RU)</div>
+    <p>
+      Transparent pricing for bespoke leather goods, pattern drafting, custom compartments, and luxury bag restoration in Riga.
+      Final quotes are confirmed in a written Order Spec Sheet before work starts.
+    </p>
+  </header>
+
+  <!-- Section 1: Base Bespoke Items -->
+  <section>
+    <h2 class="section-title">1. Base Bespoke Items (Proven Patterns) / Bāzes izstrādājumi / Базовые изделия</h2>
+    <p class="section-note">
+      Starting prices cover leather, hardware, and assembly from existing workshop patterns with no pattern-drafting fee.
+    </p>
+    <div class="jg-table-scroll">
+      <table class="jg-table">
+        <thead>
+          <tr>
+            <th>Category (EN / LV / RU)</th>
+            <th>Base Specification &amp; Price Drivers</th>
+            <th>Starting Price</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <strong>Wallets &amp; Cardholders</strong>
+              <span class="item-sub">Maki un karšu maciņi / Кошельки и картхолдеры</span>
+            </td>
+            <td>Core layout, hand saddle stitch, finished edges. Increases with full leather lining, extra slots, or embossing.</td>
+            <td class="jg-price">from €65</td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Thigh &amp; Belt Bags</strong>
+              <span class="item-sub">Augšstilba un jostas somas / Набедренные и поясные сумки</span>
+            </td>
+            <td>Core silhouette, strap mounts, durable hardware. Increases with wet-molded volume or quick-release buckles.</td>
+            <td class="jg-price">from €160</td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Crossbody &amp; Shoulder Bags</strong>
+              <span class="item-sub">Pleca un crossbody somas / Кроссбоди и плечевые сумки</span>
+            </td>
+            <td>Main compartment, adjustable strap, standard closure. Increases with complex flap geometry, zippers, and pockets.</td>
+            <td class="jg-price">from €250</td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Backpacks</strong>
+              <span class="item-sub">Mugursomas / Рюкзаки</span>
+            </td>
+            <td>Main compartment, shoulder straps, reinforced stress points. Increases with structured back panel and laptop sleeve.</td>
+            <td class="jg-price">from €400</td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Briefcases &amp; Work Bags</strong>
+              <span class="item-sub">Portfeļi un darba somas / Портфели и деловые сумки</span>
+            </td>
+            <td>Structured frame, top handle, shoulder strap, divider. Increases with multi-gusset layout, locks, and leather lining.</td>
+            <td class="jg-price">from €600</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Section 2: Pattern Drafting & Prototype -->
+  <section>
+    <h2 class="section-title">2. Pattern Drafting &amp; Prototype / Piegrieztnes un prototips / Лекала и прототипы</h2>
+    <p class="section-note">
+      Applies when drafting a new design from scratch or modifying dimensions and structure for a custom brief.
+    </p>
+    <div class="jg-table-scroll">
+      <table class="jg-table">
+        <thead>
+          <tr>
+            <th>Stage (EN / LV / RU)</th>
+            <th>Scope &amp; Format</th>
+            <th>Range</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <strong>Pattern Drafting</strong>
+              <span class="item-sub">Piegrieztnes izstrāde / Разработка лекала</span>
+            </td>
+            <td>
+              €20–€35 small goods, €40–€70 wallets/simple bags, €75–€110 structured/molded bags, €110–€150 backpacks/briefcases.
+              Paper bench templates sit in the lower range; digitized vector/CAD patterns with seam allowances and stitch marks sit in the upper range.
+            </td>
+            <td class="jg-price">€20 – €150</td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Prototype Build</strong>
+              <span class="item-sub">Prototipa izgatavošana / Создание прототипа</span>
+            </td>
+            <td>
+              Working test sample made from offcuts before cutting primary hide (€20–€40 small part, €40–€135 bag, €135–€300 backpack/briefcase).
+            </td>
+            <td class="jg-price">€20 – €300</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Section 3: Custom Pockets, Lining & Materials -->
+  <section>
+    <h2 class="section-title">3. Custom Pockets, Lining &amp; Materials / Kabatas un odere / Карманы и подкладка</h2>
+    <p class="section-note">
+      Materials are calculated strictly by actual pattern area including seam allowances.
+    </p>
+    <div class="jg-table-scroll">
+      <table class="jg-table">
+        <thead>
+          <tr>
+            <th>Add-on / Material (EN / LV / RU)</th>
+            <th>Calculation Basis &amp; Details</th>
+            <th>Rate / Labor</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <strong>Lining &amp; Pocket Leather</strong>
+              <span class="item-sub">Oderes un kabatu āda / Кожа на подкладку и карманы</span>
+            </td>
+            <td>Billed by exact pattern area + seam allowances / Precīzs laukums (m²)</td>
+            <td class="jg-price">€30 / m²</td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Lining &amp; Pocket Fabric</strong>
+              <span class="item-sub">Oderes audums / Подкладочная ткань</span>
+            </td>
+            <td>Canvas, dense cotton, or lining textile by exact area / Precīzs laukums (m²)</td>
+            <td class="jg-price">€10 / m²</td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Flat / Patch Pocket (No Zipper)</strong>
+              <span class="item-sub">Parasta kabata / Обычный плоский карман</span>
+            </td>
+            <td>Assembly labor + exact material area (€30/m² leather or €10/m² fabric)</td>
+            <td class="jg-price">€15 – €25 + mat.</td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Flat Zippered Pocket</strong>
+              <span class="item-sub">Kabata ar rāvējslēdzēju / Плоский карман с молнией</span>
+            </td>
+            <td>Slotted or welt zip pocket; labor + exact material area + zipper</td>
+            <td class="jg-price">€30 – €45 + mat.</td>
+          </tr>
+          <tr>
+            <td>
+              <strong>3D Gusseted Zippered Pocket</strong>
+              <span class="item-sub">Apjomīga kabata ar rāvējslēdzēju / Объёмный карман с молнией</span>
+            </td>
+            <td>3D volume pocket with gusset/corners; labor + exact material area + zipper</td>
+            <td class="jg-price">€45 – €75 + mat.</td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Full Fabric Lining Assembly</strong>
+              <span class="item-sub">Pilna auduma odere / Полная тканевая подкладка</span>
+            </td>
+            <td>Small/medium bag €25–€45; backpack/briefcase €45–€75 + fabric (€10/m²)</td>
+            <td class="jg-price">€25 – €75 + mat.</td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Full Leather Lining Assembly</strong>
+              <span class="item-sub">Pilna ādas odere / Полная кожаная подкладка</span>
+            </td>
+            <td>Skived perimeter &amp; full bonding: bag €40–€70; backpack/briefcase €70–€120 + leather (€30/m²)</td>
+            <td class="jg-price">€40 – €120 + mat.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Section 4: Repair, Zippers, Disassembly & Hardware -->
+  <section>
+    <h2 class="section-title">4. Repair, Zippers &amp; Hardware / Remonts un furnitūra / Ремонт и фурнитура</h2>
+    <p class="section-note">
+      Labor is included in the starting rates below. Complex structural access is quoted separately prior to disassembly.
+    </p>
+    <div class="jg-table-scroll">
+      <table class="jg-table">
+        <thead>
+          <tr>
+            <th>Repair Operation (EN / LV / RU)</th>
+            <th>Details &amp; Complexity</th>
+            <th>Price / Rate</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <strong>Edge Painting — Standard (1–3 mm)</strong>
+              <span class="item-sub">Malu krāsošana / Покраска урезов (стандарт)</span>
+            </td>
+            <td>Old layer removal, sanding, primer, 2–3 coats &amp; wax seal</td>
+            <td class="jg-price">€35 / m</td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Edge Painting — Thick / Layered (&gt;3 mm)</strong>
+              <span class="item-sub">Biezu malu krāsošana / Толстые урезы</span>
+            </td>
+            <td>Handles, straps, multi-layer edges: leveling, primer, multi-coat finish</td>
+            <td class="jg-price">€45 / m</td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Zipper Slider Replacement</strong>
+              <span class="item-sub">Slīdņa maiņa / Замена курсора (бегунка)</span>
+            </td>
+            <td>Any zipper type/length, matching slider &amp; stoppers, labor included</td>
+            <td class="jg-price">from €15</td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Zipper Replacement — Up to 30 cm</strong>
+              <span class="item-sub">Rāvējslēdzēja maiņa līdz 30 cm / Замена молнии до 30 см</span>
+            </td>
+            <td>Includes labor; final price depends on access &amp; construction complexity (+ zipper)</td>
+            <td class="jg-price">from €20</td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Zipper Replacement — 30–60 cm</strong>
+              <span class="item-sub">Rāvējslēdzēja maiņa 30–60 cm / Замена молнии 30–60 см</span>
+            </td>
+            <td>Includes labor; main compartment, unstitching &amp; restitching facing/lining (+ zipper)</td>
+            <td class="jg-price">from €35</td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Zipper Replacement — 60+ cm</strong>
+              <span class="item-sub">Rāvējslēdzēja maiņa 60+ cm / Замена молнии 60+ см</span>
+            </td>
+            <td>Includes labor; backpacks, briefcases, curves, piping, rigid frames (+ zipper)</td>
+            <td class="jg-price">from €50</td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Structural Disassembly &amp; Reassembly</strong>
+              <span class="item-sub">Konstrukcijas izārdīšana / Частичная разборка и сборка каркаса</span>
+            </td>
+            <td>Unstitching piping, side panels &amp; lining to access hidden parts + re-sewing</td>
+            <td class="jg-price">from €35</td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Brand Stamp / Logo Transfer</strong>
+              <span class="item-sub">Oriģinālā spieduma pārnešana / Перенос заводского штампа/лого</span>
+            </td>
+            <td>Cutting, skiving &amp; re-stitching original factory stamp/badge onto new leather</td>
+            <td class="jg-price">from €15</td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Leather Patch</strong>
+              <span class="item-sub">Ādas ielāps / Заплатка из кожи</span>
+            </td>
+            <td>Exact leather area (€30/m²) + €15 labor / Precīzs laukums + €15 darbs</td>
+            <td class="jg-price">leather + €15</td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Tear / Seam Restitching</strong>
+              <span class="item-sub">Cauruma vai šuves sašūšana / Зашить дырку или шов</span>
+            </td>
+            <td>Labor only; depends on seam complexity &amp; tool access</td>
+            <td class="jg-price">from €5</td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Rivets &amp; Eyelets</strong>
+              <span class="item-sub">Kniedes un gredzeni / Заклёпки и люверсы</span>
+            </td>
+            <td>Per piece installed / Par vienu gabalu (uzstādīšana iekļauta)</td>
+            <td class="jg-price">€1 / pc</td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Snap Fasteners &amp; Buttons</strong>
+              <span class="item-sub">Spiedpogas un pogas / Кнопки и пуговицы</span>
+            </td>
+            <td>Per piece installed / Par vienu gabalu (uzstādīšana iekļauta)</td>
+            <td class="jg-price">€3 / pc</td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Carabiner Strap Loop</strong>
+              <span class="item-sub">Siksniņa karabīnei / Пришить хлястик для карабина</span>
+            </td>
+            <td>Reinforced leather loop attachment / Pastiprināta cilpa</td>
+            <td class="jg-price">from €10</td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Backpack Handle Re-attachment</strong>
+              <span class="item-sub">Mugursomas rokturu šūšana / Пришить вырванные ручки рюкзака</span>
+            </td>
+            <td>Reinforced top or bottom handle tear repair / Augšējā vai apakšējā stiprinājuma</td>
+            <td class="jg-price">from €15</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Terms & Bottom Navigation -->
+  <section>
+    <h2 class="section-title">Terms &amp; Inspection Standards / Noteikumi / Условия приёмки</h2>
+    <div class="terms-box">
+      <p>
+        <strong>EN:</strong> Standard catalog prices cover artisan handwork and restoration. Collector-grade / zero-trace precision requirements (exact factory stitch-hole matching under high scrutiny) carry a <strong>&times;1.5 labor multiplier</strong>. For any work not listed above, the price is determined individually by the master craftsman upon inspection.
+      </p>
+      <p>
+        <strong>LV:</strong> Standarta cenrādis attiecas uz amatniecisku roku darbu. Paaugstinātas precizitātes prasībām bez remonta pēdām (precīza trāpīšana rūpnīcas dūrienos) tiek piemērots <strong>&times;1,5 darba koeficients</strong>. Jebkuriem darbiem, kas nav minēti sarakstā, cenu nosaka meistars pēc apskates.
+      </p>
+      <p>
+        <strong>RU:</strong> Стандартные расценки действуют для ремесленной ручной работы и реставрации. Повышенные требования без следов разборки (попадание в каждый заводской прокол) рассчитываются с коэффициентом <strong>&times;1,5 к работе</strong>. На любые работы, не указанные в списке, цену назначает мастер после осмотра.
+      </p>
+    </div>
+
+    <div class="bottom-nav-row">
+      <a href="index.html" class="btn btn-outline">&larr; Back to Home / Uz sākumlapu / На главную</a>
+      <a href="index.html#contact" class="btn btn-primary">Request a Quote / Pieteikties / Оставить заявку</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    &copy; 2026 JG Leather. All rights reserved.
+  </footer>
+
+</div>
+
+</body>
+</html>
