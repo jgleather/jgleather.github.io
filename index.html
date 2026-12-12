@@ -73,11 +73,13 @@
     }
 
     .avatar-wrapper {
-      width: 170px;
-      height: 170px;
+      width: 185px;
+      height: 185px;
       border-radius: 50%;
       overflow: hidden;
       border: 3px solid var(--accent);
+      background-color: #FAF8F5;
+      padding: 6px;
       margin-bottom: 20px;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.11);
     }
@@ -85,7 +87,8 @@
     .avatar-wrapper img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      transform: scale(1.18);
     }
 
     .hero h1 {
@@ -485,7 +488,7 @@
       .container { padding: 24px 14px; }
       .hero { padding: 24px 16px; margin-bottom: 28px; }
       .hero h1 { font-size: 2.3rem; }
-      .avatar-wrapper { width: 140px; height: 140px; }
+      .avatar-wrapper { width: 150px; height: 150px; }
       section { padding: 18px 16px; margin-bottom: 28px; }
       .section-title { font-size: 1.6rem; }
       .gallery-grid { grid-template-columns: 1fr; }
@@ -502,6 +505,7 @@
   "@type": "LocalBusiness",
   "name": "JG Leather",
   "url": "https://jgleather.lv",
+  "logo": "https://jgleather.lv/logo.png",
   "founder": {
     "@type": "Person",
     "name": "Jaroslavs Gavars",
@@ -525,7 +529,7 @@
     <!-- Hero / Header -->
     <header class="hero">
       <div class="avatar-wrapper">
-        <img src="avatar.jpg" alt="JG Leather Workshop">
+        <img src="logo.png" alt="JG Leather Logo">
       </div>
       <h1>JG LEATHER</h1>
       <div class="tagline">Bespoke Leathercraft, Patterns &amp; Restoration</div>
@@ -740,51 +744,4 @@
       }
     });
 
-    // Google Sheets Lead Form Integration
-    (function() {
-      const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw9XoIrrplIeU1ygGT11zO83InJHR1j3k9KaDD6Xubr-k421aKMO0dpYUNuCunQdeSrGw/exec";
-      const form = document.getElementById("jgLeadForm");
-      const btn = document.getElementById("jgSubmitBtn");
-      const status = document.getElementById("jgFormStatus");
-
-      if (!form) return;
-
-      form.addEventListener("submit", function(e) {
-        e.preventDefault();
-        btn.disabled = true;
-        status.style.color = "#524E4A";
-        status.textContent = "Sending... / Nosūtīšana... / Отправка...";
-
-        const payload = {
-          name: document.getElementById("jgName").value.trim(),
-          contact: document.getElementById("jgContact").value.trim(),
-          service: document.getElementById("jgService").value,
-          message: document.getElementById("jgMessage").value.trim()
-        };
-
-        fetch(SCRIPT_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: {
-            "Content-Type": "text/plain;charset=utf-8"
-          },
-          body: JSON.stringify(payload)
-        })
-        .then(function() {
-          status.style.color = "#2E7D32";
-          status.textContent = "Thank you! Request saved. / Paldies! Pieprasījums nosūtīts. / Спасибо! Заявка сохранена.";
-          form.reset();
-        })
-        .catch(function() {
-          status.style.color = "#C62828";
-          status.textContent = "Error sending. Please use WhatsApp or Email above.";
-        })
-        .finally(function() {
-          btn.disabled = false;
-        });
-      });
-    })();
-  </script>
-
-</body>
-</html>
+    // Google Sheets Lead Form
