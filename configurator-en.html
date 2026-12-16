@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JG Leather — Custom Item Calculator &amp; Builder | Jaroslavs Gavars</title>
+  <meta name="description" content="JG Leather custom bag and leather goods calculator: dimensions, pockets, hardware, handles, stitch type, edge finish, and direct quote request.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #FAF8F5;
+      --card-bg: #FFFFFF;
+      --text-main: #181715;
+      --text-muted: #524E4A;
+      --accent: #C88A4B;
+      --accent-dark: #9E652B;
+      --border: #E2D9CE;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: 'Montserrat', sans-serif;
+      line-height: 1.6;
+      padding-bottom: 60px;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-color: var(--bg-color);
+      background-image: url('image_2.jpeg');
+      background-size: 100% auto;
+      background-position: center 30%;
+      background-repeat: no-repeat;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 36px 20px;
+    }
+
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding: 14px 20px;
+      background-color: rgba(255, 255, 255, 0.84);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: 0 6px 18px rgba(24, 23, 21, 0.08);
+    }
+
+    .nav-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    .nav-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+    .lang-switcher { display: inline-flex; gap: 6px; }
+    .lang-link {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      background-color: var(--card-bg);
+    }
+    .lang-link.active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      text-decoration: none;
+      border-radius: 4px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .btn-primary {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      border: 1px solid var(--accent);
+    }
+    .btn-primary:hover { background-color: var(--accent-dark); border-color: var(--accent-dark); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-outline {
+      background-color: #FFFFFF;
+      color: var(--accent-dark);
+      border: 1px solid var(--accent-dark);
+    }
+    .btn-outline:hover { background-color: rgba(200, 138, 75, 0.11); }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 28px;
+      padding: 28px 22px;
+      background-color: rgba(255, 255, 255, 0.82);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: 0 10px 28px rgba(24, 23, 21, 0.1);
+    }
+    .page-header h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+    .page-header .subtitle {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--accent-dark);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .page-header p { max-width: 780px; margin: 0 auto; font-size: 0.9rem; color: var(--text-muted); }
+
+    .builder-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    section.panel {
+      background-color: rgba(255, 255, 255, 0.84);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 10px 28px rgba(24, 23, 21, 0.09);
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      color: var(--accent-dark);
+      margin-bottom: 16px;
+      border-left: 3px solid var(--accent);
+      padding-left: 12px;
+    }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+
+    .field { display: flex; flex-direction: column; margin-bottom: 14px; }
+    .field label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .field input[type="number"],
+    .field input[type="text"],
+    .field select,
+    .field textarea {
+      width: 100%;
+      background-color: #FFFFFF;
+      border: 1px solid #CFC5B8;
+      border-radius: 4px;
+      padding: 10px 12px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .counter-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 10px;
+      gap: 10px;
+    }
+
+    .counter-meta strong { display: block; font-size: 0.88rem; color: var(--text-main); }
+    .counter-meta span { display: block; font-size: 0.76rem; color: var(--text-muted); }
+
+    .counter-controls { display: inline-flex; align-items: center; gap: 8px; }
+    .qty-btn {
+      width: 30px;
+      height: 30px;
+      border: 1px solid var(--accent-dark);
+      background: #FFFFFF;
+      color: var(--accent-dark);
+      border-radius: 4px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .qty-btn:hover { background: rgba(200, 138, 75, 0.15); }
+    .qty-val { min-width: 22px; text-align: center; font-weight: 600; font-size: 0.9rem; }
+
+    .check-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+    .check-pill input { accent-color: var(--accent-dark); width: 16px; height: 16px; }
+
+    .summary-sticky { position: sticky; top: 20px; }
+
+    .sketch-box {
+      background-color: #F5F1EB;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .sketch-box svg { width: 100%; max-height: 220px; display: block; }
+
+    .price-box {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .price-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); font-weight: 600; }
+    .price-range {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      line-height: 1.2;
+      margin: 4px 0;
+    }
+    .price-sub { font-size: 0.78rem; color: var(--text-muted); }
+
+    .breakdown-list {
+      list-style: none;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      max-height: 220px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .breakdown-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 5px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .breakdown-list li span:last-child { font-weight: 600; color: var(--text-main); white-space: nowrap; }
+
+    .action-stack { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+    .form-status { margin-top: 10px; font-size: 0.85rem; font-weight: 500; text-align: center; }
+
+    .footer {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      padding: 16px 20px;
+      background-color: rgba(255, 255, 255, 0.82);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    @media (max-width: 900px) {
+      .builder-layout { grid-template-columns: 1fr; }
+      .summary-sticky { position: static; }
+    }
+    @media (max-width: 768px) {
+      body::before { background-image: url('image_2_mobile.png'); }
+    }
+    @media (max-width: 640px) {
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .top-nav { flex-direction: column; align-items: stretch; text-align: center; }
+      .nav-actions { flex-direction: column; }
+      .btn { width: 100%; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <nav class="top-nav" aria-label="Primary">
+    <a href="index-en.html" class="nav-brand">JG LEATHER</a>
+    <div class="nav-actions">
+      <div class="lang-switcher">
+        <a href="configurator.html" class="lang-link">LV</a>
+        <a href="configurator-en.html" class="lang-link active" aria-current="page">EN</a>
+      </div>
+      <a href="index-en.html" class="btn btn-outline">&larr; Home</a>
+      <a href="pricelist-en.html" class="btn btn-outline">Price List</a>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="subtitle">JG Leather • Riga</div>
+    <h1>Custom Item Calculator &amp; Builder</h1>
+    <p>
+      Configure dimensions, pockets, hardware, handles, stitch type, and edge finishing to get an estimated price range and send your draft directly to master craftsman Jaroslavs Gavars.
+    </p>
+  </header>
+
+  <div class="builder-layout">
+    <div>
+      <section class="panel">
+        <h2 class="section-title">1. Dimensions &amp; Base Materials</h2>
+        <div class="grid-3">
+          <div class="field">
+            <label for="dimL">Length (cm)</label>
+            <input type="number" id="dimL" min="5" max="120" value="32" step="1">
+          </div>
+          <div class="field">
+            <label for="dimW">Height / Width (cm)</label>
+            <input type="number" id="dimW" min="5" max="120" value="24" step="1">
+          </div>
+          <div class="field">
+            <label for="dimD">Depth / Gusset (cm)</label>
+            <input type="number" id="dimD" min="1" max="50" value="10" step="1">
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="liningType">Interior Lining</label>
+            <select id="liningType">
+              <option value="none">Unlined (raw leather interior)</option>
+              <option value="fabric">Fabric lining (€10/m² + labor)</option>
+              <option value="leather" selected>Leather lining (€15/m² + labor)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="patternMode">Pattern Drafting</label>
+            <select id="patternMode">
+              <option value="existing">Existing workshop pattern (€0)</option>
+              <option value="custom_simple" selected>New pattern — simple bag/wallet (+€55)</option>
+              <option value="custom_complex">New pattern — structured / complex (+€95)</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="check-pill">
+          <input type="checkbox" id="needPrototype">
+          <span>Include test prototype before cutting main hide (+€65)</span>
+        </label>
+      </section>
+
+      <section class="panel">
+        <h2 class="section-title">2. Stitching &amp; Edge Finish</h2>
+        <div class="grid-2">
+          <div class="field">
+            <label for="stitchType">Stitch Method</label>
+            <select id="stitchType">
+              <option value="machine">Industrial machine stitch (×1.0)</option>
+              <option value="saddle" selected>Hand saddle stitch (×1.4)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="edgeType">Edge Treatment</label>
+            <select id="edgeType">
+              <option value="paint_std" selected>Edge paint — standard 1–3 mm (€35/m)</option>
+              <option value="paint_thick">Edge paint — thick / layered &gt;3 mm (€45/m)</option>
+              <option value="fold">Trimmed &amp; folded leather edge (+€28)</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 class="section-title">3. Pockets &amp; Zippers</h2>
+
+        <div class="counter-row">
+          <div class="counter-meta">
+            <strong>Flat Pockets (No Zipper)</strong>
+            <span>Patch or flat interior slip pockets</span>
+          </div>
+          <div class="counter-controls">
+            <button type="button" class="qty-btn" data-target="flatPocket" data-delta="-1">−</button>
+            <span class="qty-val" id="val-flatPocket">1</span>
+            <button type="button" class="qty-btn" data-target="flatPocket" data-delta="1">+</button>
+          </div>
+        </div>
+
+        <div class="counter-row">
+          <div class="counter-meta">
+            <strong>Flat Zippered Pockets</strong>
+            <span>Slotted or welt pocket with zipper</span>
+          </div>
+          <div class="counter-controls">
+            <button type="button" class="qty-btn" data-target="zipFlatPocket" data-delta="-1">−</button>
+            <span class="qty-val" id="val-zipFlatPocket">1</span>
+            <button type="button" class="qty-btn" data-target="zipFlatPocket" data-delta="1">+</button>
+          </div>
+        </div>
+
+        <div class="counter-row">
+          <div class="counter-meta">
+            <strong>3D Gusseted Zippered Pockets</strong>
+            <span>Volume pockets with side gussets</span>
+          </div>
+          <div class="counter-controls">
+            <button type="button" class="qty-btn" data-target="zip3dPocket" data-delta="-1">−</button>
+            <span class="qty-val" id="val-zip3dPocket">0</span>
+            <button type="button" class="qty-btn" data-target="zip3dPocket" data-delta="1">+</button>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 12px;">
+          <div class="field">
+            <label for="mainZip">Main Closure Zipper</label>
+            <select id="mainZip">
+              <option value="none">None (flap / snap / open top)</option>
+              <option value="up30">Up to 30 cm (+€20)</option>
+              <option value="30_60" selected>30–60 cm (+€35)</option>
+              <option value="over60">Over 60 cm (+€50)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="extraZips">Additional Zippers (pcs)</label>
+            <input type="number" id="extraZips" min="0" max="10" value="0" step="1">
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 class="section-title">4. Handles, Straps &amp; Hardware</h2>
+        <div class="grid-2">
+          <div class="field">
+            <label for="handleType">Handles / Strap</label>
+            <select id="handleType">
+              <option value="none">No handle</option>
+              <option value="flat" selected>Flat leather handles (+€35)</option>
+              <option value="round">Rolled / cord-core handles (+€55)</option>
+              <option value="crossbody">Adjustable shoulder strap (+€40)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>&nbsp;</label>
+            <label class="check-pill" style="margin-bottom: 0;">
+              <input type="checkbox" id="wristStrap" checked>
+              <span>Wrist strap / loop (+€15)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-top: 12px;">
+          <div class="field">
+            <label for="snapsQty">Snaps / Buttons (pcs)</label>
+            <input type="number" id="snapsQty" min="0" max="30" value="2" step="1">
+          </div>
+          <div class="field">
+            <label for="rivetsQty">Rivets (pcs)</label>
+            <input type="number" id="rivetsQty" min="0" max="50" value="4" step="1">
+          </div>
+          <div class="field">
+            <label for="eyeletsQty">Eyelets / Grommets (pcs)</label>
+            <input type="number" id="eyeletsQty" min="0" max="50" value="0" step="1">
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="summary-sticky">
+      <section class="panel">
+        <h2 class="section-title">Proportion Sketch</h2>
+        <div class="sketch-box">
+          <svg id="bagSketch" viewBox="0 0 320 220" aria-label="Schematic bag preview">
+            <rect x="0" y="0" width="320" height="220" fill="#F5F1EB" />
+            <g id="sketchHandles" stroke="#9E652B" stroke-width="3" fill="none"></g>
+            <rect id="sketchBody" x="90" y="65" width="140" height="105" rx="6" fill="#C88A4B" fill-opacity="0.25" stroke="#181715" stroke-width="2" />
+            <g id="sketchDetails"></g>
+            <text id="sketchDimsText" x="160" y="198" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="12" font-weight="600" fill="#524E4A">32 × 24 × 10 cm</text>
+          </svg>
+        </div>
+
+        <div class="price-box">
+          <div class="price-label">Estimated Price Range</div>
+          <div class="price-range" id="priceRange">€0 – €0</div>
+          <div class="price-sub" id="areaInfo">Standard hide: €40/m² • Lining: €15/m²</div>
+        </div>
+
+        <ul class="breakdown-list" id="breakdownList"></ul>
+
+        <div class="action-stack">
+          <button type="button" id="copySpecBtn" class="btn btn-outline">Copy Specification</button>
+          <a id="waSpecLink" href="https://wa.me/37120307655" target="_blank" rel="noopener" class="btn btn-outline">Send via WhatsApp</a>
+        </div>
+
+        <form id="calcLeadForm">
+          <div class="field">
+            <label for="cName">Name *</label>
+            <input type="text" id="cName" required placeholder="Your name">
+          </div>
+          <div class="field">
+            <label for="cContact">Phone / WhatsApp / Email *</label>
+            <input type="text" id="cContact" required placeholder="+371 20000000 or email">
+          </div>
+          <div class="field">
+            <label for="cNote">Notes (color, timeline, idea)</label>
+            <textarea id="cNote" rows="3" placeholder="Additional preferences..."></textarea>
+          </div>
+          <button type="submit" id="cSubmitBtn" class="btn btn-primary" style="width: 100%;">Send Request to Workshop</button>
+          <p id="cFormStatus" class="form-status" aria-live="polite"></p>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <footer class="footer">
+    &copy; 2026 JG Leather &bull; Master Craftsman Jaroslavs Gavars. All rights reserved.
+  </footer>
+</div>
+
+<script>
+(function() {
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw9XoIrrplIeU1ygGT11zO83InJHR1j3k9KaDD6Xubr-k421aKMO0dpYUNuCunQdeSrGw/exec";
+
+  const state = {
+    flatPocket: 1,
+    zipFlatPocket: 1,
+    zip3dPocket: 0
+  };
+
+  const els = {
+    dimL: document.getElementById("dimL"),
+    dimW: document.getElementById("dimW"),
+    dimD: document.getElementById("dimD"),
+    liningType: document.getElementById("liningType"),
+    patternMode: document.getElementById("patternMode"),
+    needPrototype: document.getElementById("needPrototype"),
+    stitchType: document.getElementById("stitchType"),
+    edgeType: document.getElementById("edgeType"),
+    mainZip: document.getElementById("mainZip"),
+    extraZips: document.getElementById("extraZips"),
+    handleType: document.getElementById("handleType"),
+    wristStrap: document.getElementById("wristStrap"),
+    snapsQty: document.getElementById("snapsQty"),
+    rivetsQty: document.getElementById("rivetsQty"),
+    eyeletsQty: document.getElementById("eyeletsQty"),
+    priceRange: document.getElementById("priceRange"),
+    areaInfo: document.getElementById("areaInfo"),
+    breakdownList: document.getElementById("breakdownList"),
+    sketchBody: document.getElementById("sketchBody"),
+    sketchHandles: document.getElementById("sketchHandles"),
+    sketchDetails: document.getElementById("sketchDetails"),
+    sketchDimsText: document.getElementById("sketchDimsText"),
+    copySpecBtn: document.getElementById("copySpecBtn"),
+    waSpecLink: document.getElementById("waSpecLink"),
+    leadForm: document.getElementById("calcLeadForm"),
+    cName: document.getElementById("cName"),
+    cContact: document.getElementById("cContact"),
+    cNote: document.getElementById("cNote"),
+    cSubmitBtn: document.getElementById("cSubmitBtn"),
+    cFormStatus: document.getElementById("cFormStatus")
+  };
+
+  function num(input, fallback, minVal) {
+    const v = parseFloat(input.value);
+    if (isNaN(v)) return fallback;
+    return typeof minVal === "number" ? Math.max(minVal, v) : v;
+  }
+
+  function buildSpecText(calc) {
+    return [
+      "JG Leather — Custom Spec Draft (EN)",
+      `Dimensions (L×W×D): ${calc.L} × ${calc.W} × ${calc.D} cm`,
+      `Stitching: ${calc.stitchLabel}`,
+      `Edge finish: ${calc.edgeLabel}`,
+      `Lining: ${calc.liningLabel}`,
+      `Pockets: flat ${state.flatPocket}, zippered flat ${state.zipFlatPocket}, 3D gusset ${state.zip3dPocket}`,
+      `Handles / strap: ${calc.handleLabel}${els.wristStrap.checked ? " + wrist strap" : ""}`,
+      `Hardware: snaps ${calc.snaps}, rivets ${calc.rivets}, eyelets ${calc.eyelets}, extra zippers ${calc.extraZips}`,
+      `Estimated range: €${calc.minPrice} – €${calc.maxPrice}`
+    ].join("\n");
+  }
+
+  function calculate() {
+    const L = num(els.dimL, 32, 5);
+    const W = num(els.dimW, 24, 5);
+    const D = num(els.dimD, 10, 1);
+
+    const lM = L / 100;
+    const wM = W / 100;
+    const dM = D / 100;
+
+    const areaM2 = Math.max(0.08, (2 * lM * wM + 2 * (lM + wM) * dM) * 1.25);
+    const stitchMult = els.stitchType.value === "saddle" ? 1.4 : 1.0;
+    const stitchLabel = els.stitchType.value === "saddle" ? "Hand saddle stitch (×1.4)" : "Machine stitch (×1.0)";
+
+    const items = [];
+    let total = 0;
+
+    const leatherCost = Math.round(areaM2 * 40);
+    const baseWorkCost = Math.round((45 + areaM2 * 140) * stitchMult);
+    items.push({ label: `Standard hide (~${areaM2.toFixed(2)} m² × €40)`, val: leatherCost });
+    items.push({ label: `Build labor (${stitchLabel})`, val: baseWorkCost });
+    total += leatherCost + baseWorkCost;
+
+    let patternCost = 0;
+    if (els.patternMode.value === "custom_simple") patternCost = 55;
+    if (els.patternMode.value === "custom_complex") patternCost = 95;
+    if (patternCost > 0) {
+      items.push({ label: "Pattern drafting", val: patternCost });
+      total += patternCost;
+    }
+
+    if (els.needPrototype.checked) {
+      items.push({ label: "Test prototype", val: 65 });
+      total += 65;
+    }
+
+    let liningLabel = "Unlined";
+    if (els.liningType.value === "leather") {
+      const matL = Math.round(areaM2 * 15);
+      const workL = Math.round(35 * stitchMult);
+      liningLabel = "Leather lining (€15/m²)";
+      items.push({ label: `${liningLabel} + labor`, val: matL + workL });
+      total += matL + workL;
+    } else if (els.liningType.value === "fabric") {
+      const matF = Math.round(areaM2 * 10);
+      const workF = Math.round(25 * stitchMult);
+      liningLabel = "Fabric lining (€10/m²)";
+      items.push({ label: `${liningLabel} + labor`, val: matF + workF });
+      total += matF + workF;
+    }
+
+    let edgeCost = 0;
+    let edgeLabel = "";
+    const estEdgeMeters = Math.max(0.5, (2 * (lM + wM)) * 1.4);
+    if (els.edgeType.value === "paint_std") {
+      edgeLabel = `Edge paint standard (~${estEdgeMeters.toFixed(1)} m)`;
+      edgeCost = Math.round(estEdgeMeters * 35);
+    } else if (els.edgeType.value === "paint_thick") {
+      edgeLabel = `Edge paint thick/layered (~${estEdgeMeters.toFixed(1)} m)`;
+      edgeCost = Math.round(estEdgeMeters * 45);
+    } else {
+      edgeLabel = "Trimmed & folded edge";
+      edgeCost = Math.round(28 * stitchMult);
+    }
+    items.push({ label: edgeLabel, val: edgeCost });
+    total += edgeCost;
+
+    if (state.flatPocket > 0) {
+      const c = Math.round(state.flatPocket * 20);
+      items.push({ label: `Flat pockets (${state.flatPocket})`, val: c });
+      total += c;
+    }
+    if (state.zipFlatPocket > 0) {
+      const c = Math.round(state.zipFlatPocket * 38);
+      items.push({ label: `Zippered flat pockets (${state.zipFlatPocket})`, val: c });
+      total += c;
+    }
+    if (state.zip3dPocket > 0) {
+      const c = Math.round(state.zip3dPocket * 60);
+      items.push({ label: `3D gusset pockets (${state.zip3dPocket})`, val: c });
+      total += c;
+    }
+
+    const zipMap = { none: 0, up30: 20, "30_60": 35, over60: 50 };
+    const mainZipCost = zipMap[els.mainZip.value] || 0;
+    const extraZips = num(els.extraZips, 0, 0);
+    const extraZipCost = extraZips * 20;
+    if (mainZipCost + extraZipCost > 0) {
+      items.push({ label: "Zippers", val: mainZipCost + extraZipCost });
+      total += mainZipCost + extraZipCost;
+    }
+
+    const handleMap = {
+      none: { label: "No handle", cost: 0 },
+      flat: { label: "Flat handles", cost: 35 },
+      round: { label: "Rolled handles", cost: 55 },
+      crossbody: { label: "Shoulder strap", cost: 40 }
+    };
+    const hObj = handleMap[els.handleType.value] || handleMap.none;
+    let handleTotal = hObj.cost;
+    if (els.wristStrap.checked) handleTotal += 15;
+    if (handleTotal > 0) {
+      items.push({ label: hObj.label + (els.wristStrap.checked ? " + wrist strap" : ""), val: handleTotal });
+      total += handleTotal;
+    }
+
+    const snaps = num(els.snapsQty, 0, 0);
+    const rivets = num(els.rivetsQty, 0, 0);
+    const eyelets = num(els.eyeletsQty, 0, 0);
+    const hwCost = snaps * 3 + rivets * 1 + eyelets * 1;
+    if (hwCost > 0) {
+      items.push({ label: "Snaps, rivets, eyelets", val: hwCost });
+      total += hwCost;
+    }
+
+    const minPrice = Math.max(35, Math.round(total * 0.92));
+    const maxPrice = Math.max(minPrice + 15, Math.round(total * 1.15));
+
+    els.priceRange.textContent = `€${minPrice} – €${maxPrice}`;
+    els.areaInfo.textContent = `Standard hide: €40/m² • Lining: €15/m² • Pattern area: ~${areaM2.toFixed(2)} m²`;
+
+    els.breakdownList.innerHTML = items.map(it =>
+      `<li><span>${it.label}</span><span>~€${it.val}</span></li>`
+    ).join("");
+
+    const rectW = Math.min(180, Math.max(85, Math.round(L * 4.2)));
+    const rectH = Math.min(115, Math.max(60, Math.round(W * 3.5)));
+    const x = Math.round((320 - rectW) / 2);
+    const y = Math.round(175 - rectH);
+
+    els.sketchBody.setAttribute("x", x);
+    els.sketchBody.setAttribute("y", y);
+    els.sketchBody.setAttribute("width", rectW);
+    els.sketchBody.setAttribute("height", rectH);
+
+    let handlesSvg = "";
+    if (els.handleType.value === "flat" || els.handleType.value === "round") {
+      const hLift = Math.min(42, Math.max(18, Math.round(D * 2.4)));
+      handlesSvg += `<path d="M ${x + 22} ${y} C ${x + 22} ${y - hLift}, ${x + 56} ${y - hLift}, ${x + 56} ${y}" />`;
+      handlesSvg += `<path d="M ${x + rectW - 56} ${y} C ${x + rectW - 56} ${y - hLift}, ${x + rectW - 22} ${y - hLift}, ${x + rectW - 22} ${y}" />`;
+    } else if (els.handleType.value === "crossbody") {
+      handlesSvg += `<path d="M ${x + 10} ${y} Q 160 15 ${x + rectW - 10} ${y}" stroke-dasharray="5 3" />`;
+    }
+    els.sketchHandles.innerHTML = handlesSvg;
+
+    let detailsSvg = "";
+    if (els.mainZip.value !== "none") {
+      detailsSvg += `<line x1="${x + 12}" y1="${y + 10}" x2="${x + rectW - 12}" y2="${y + 10}" stroke="#181715" stroke-width="1.5" stroke-dasharray="4 2" />`;
+    }
+    if (state.flatPocket + state.zipFlatPocket + state.zip3dPocket > 0) {
+      const pw = Math.min(70, Math.round(rectW * 0.45));
+      const ph = Math.min(42, Math.round(rectH * 0.42));
+      detailsSvg += `<rect x="${x + 14}" y="${y + rectH - ph - 12}" width="${pw}" height="${ph}" rx="3" fill="#FFFFFF" fill-opacity="0.65" stroke="#9E652B" stroke-width="1.2" />`;
+    }
+    if (els.wristStrap.checked) {
+      detailsSvg += `<path d="M ${x + rectW} ${y + 16} q 16 8 0 18" fill="none" stroke="#9E652B" stroke-width="2.5" />`;
+    }
+    els.sketchDetails.innerHTML = detailsSvg;
+    els.sketchDimsText.textContent = `${L} × ${W} × ${D} cm`;
+
+    const calcData = {
+      L, W, D, stitchLabel, edgeLabel, liningLabel,
+      handleLabel: hObj.label, snaps, rivets, eyelets, extraZips, minPrice, maxPrice
+    };
+    const specText = buildSpecText(calcData);
+    els.waSpecLink.href = "https://wa.me/37120307655?text=" + encodeURIComponent(specText);
+    return specText;
+  }
+
+  document.querySelectorAll(".qty-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const key = btn.dataset.target;
+      const delta = parseInt(btn.dataset.delta, 10);
+      state[key] = Math.max(0, Math.min(10, (state[key] || 0) + delta));
+      document.getElementById("val-" + key).textContent = state[key];
+      calculate();
+    });
+  });
+
+  [
+    els.dimL, els.dimW, els.dimD, els.liningType, els.patternMode,
+    els.needPrototype, els.stitchType, els.edgeType, els.mainZip,
+    els.extraZips, els.handleType, els.wristStrap, els.snapsQty,
+    els.rivetsQty, els.eyeletsQty
+  ].forEach(el => {
+    el.addEventListener("input", calculate);
+    el.addEventListener("change", calculate);
+  });
+
+  els.copySpecBtn.addEventListener("click", () => {
+    const text = calculate();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => {
+        els.copySpecBtn.textContent = "Copied!";
+        setTimeout(() => { els.copySpecBtn.textContent = "Copy Specification"; }, 1800);
+      });
+    }
+  });
+
+  els.leadForm.addEventListener("submit", function(e) {
+    e.preventDefault();
+    const specText = calculate();
+    els.cSubmitBtn.disabled = true;
+    els.cFormStatus.style.color = "#524E4A";
+    els.cFormStatus.textContent = "Sending...";
+
+    const fullMsg = specText + (els.cNote.value.trim() ? "\nNotes: " + els.cNote.value.trim() : "");
+    const payload = {
+      name: els.cName.value.trim(),
+      contact: els.cContact.value.trim(),
+      service: "Calculator — Bespoke Commission",
+      message: fullMsg
+    };
+
+    fetch(SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    })
+    .then(() => {
+      els.cFormStatus.style.color = "#2E7D32";
+      els.cFormStatus.textContent = "Thank you! Draft and inquiry sent.";
+      els.leadForm.reset();
+    })
+    .catch(() => {
+      els.cFormStatus.style.color = "#C62828";
+      els.cFormStatus.textContent = "Failed to send. Please use the WhatsApp button above.";
+    })
+    .finally(() => {
+      els.cSubmitBtn.disabled = false;
+    });
+  });
+
+  calculate();
+})();
+</script>
+</body>
+</html>
