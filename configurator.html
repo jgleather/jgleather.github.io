@@ -3,11 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JG Leather — Izstrādājuma kalkulators un konstruktors | Jaroslavs Gavars</title>
-  <meta name="description" content="JG Leather izstrādājuma kalkulators un konstruktors: izmēri, kabatas, furnitūra, rokturi, šuves veids, malu apstrāde un pieprasījuma nosūtīšana.">
+  <title>JG Leather — Izstrādājuma kalkulators un 3D konstruktors | Jaroslavs Gavars</title>
+  <meta name="description" content="JG Leather izstrādājuma kalkulators un interaktīvs 3D konstruktors: izmēri, kabatas, furnitūra, rokturi, šuves veids, malu apstrāde un pieprasījuma nosūtīšana.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
   <style>
     :root {
       --bg-color: #FAF8F5;
@@ -250,14 +258,30 @@
     .summary-sticky { position: sticky; top: 20px; }
 
     .sketch-box {
-      background-color: #F5F1EB;
+      background-color: #EFE9DF;
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 12px;
-      margin-bottom: 16px;
-      text-align: center;
+      padding: 10px;
+      margin-bottom: 14px;
     }
-    .sketch-box svg { width: 100%; max-height: 220px; display: block; }
+    .three-viewport {
+      width: 100%;
+      height: 250px;
+      border-radius: 4px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, #FAF6F0 0%, #E7DEC9 100%);
+      cursor: grab;
+    }
+    .three-viewport:active { cursor: grabbing; }
+    .sketch-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
 
     .price-box {
       background-color: var(--card-bg);
@@ -332,7 +356,7 @@
     <a href="index.html" class="nav-brand">JG LEATHER</a>
     <div class="nav-actions">
       <div class="lang-switcher">
-        <a href="configurator.html" class="lang-link active" aria-current="page">LV</a>
+        <a href="configuration.html" class="lang-link active" aria-current="page">LV</a>
         <a href="configurator-en.html" class="lang-link">EN</a>
       </div>
       <a href="index.html" class="btn btn-outline">&larr; Sākumlapa</a>
@@ -342,9 +366,9 @@
 
   <header class="page-header">
     <div class="subtitle">JG Leather • Rīga</div>
-    <h1>Izstrādājuma kalkulators un konstruktors</h1>
+    <h1>Izstrādājuma kalkulators un 3D konstruktors</h1>
     <p>
-      Norādiet vēlamo izmēru, kabatas, furnitūru, rokturus, šuves veidu un malu apstrādi, lai iegūtu aptuvenu cenu diapazonu un nosūtītu skici meistaram Jaroslavam Gavaram.
+      Norādiet vēlamo izmēru, kabatas, furnitūru, rokturus, šuves veidu un malu apstrādi, apskatiet 3D maketu un nosūtiet uzmetumu meistaram Jaroslavam Gavaram.
     </p>
   </header>
 
@@ -369,6 +393,15 @@
 
         <div class="grid-2">
           <div class="field">
+            <label for="leatherTone">Ādas tonis (3D skats)</label>
+            <select id="leatherTone">
+              <option value="cognac" selected>Klasisks konjaks / brūns</option>
+              <option value="green">Tumši zaļš</option>
+              <option value="black">Melns</option>
+              <option value="espresso">Tumšs espresso</option>
+            </select>
+          </div>
+          <div class="field">
             <label for="liningType">Iekšējā apdare / odere</label>
             <select id="liningType">
               <option value="none">Bez oderes</option>
@@ -376,6 +409,9 @@
               <option value="leather" selected>Ādas odere (€15/m² + darbs)</option>
             </select>
           </div>
+        </div>
+
+        <div class="grid-2">
           <div class="field">
             <label for="patternMode">Piegrieztne</label>
             <select id="patternMode">
@@ -384,12 +420,14 @@
               <option value="custom_complex">Jauna piegrieztne — strukturēta / sarežģīta (+€95)</option>
             </select>
           </div>
+          <div class="field">
+            <label>&nbsp;</label>
+            <label class="check-pill" style="margin-bottom: 0;">
+              <input type="checkbox" id="needPrototype">
+              <span>Testa prototips pirms griešanas (+€65)</span>
+            </label>
+          </div>
         </div>
-
-        <label class="check-pill">
-          <input type="checkbox" id="needPrototype">
-          <span>Nepieciešams testa paraugs / prototips pirms pamatādas griešanas (+€65)</span>
-        </label>
       </section>
 
       <section class="panel">
@@ -509,15 +547,13 @@
 
     <div class="summary-sticky">
       <section class="panel">
-        <h2 class="section-title">Proporciju skice</h2>
+        <h2 class="section-title">3D makets</h2>
         <div class="sketch-box">
-          <svg id="bagSketch" viewBox="0 0 320 220" aria-label="Izstrādājuma shematisks skats">
-            <rect x="0" y="0" width="320" height="220" fill="#F5F1EB" />
-            <g id="sketchHandles" stroke="#9E652B" stroke-width="3" fill="none"></g>
-            <rect id="sketchBody" x="90" y="65" width="140" height="105" rx="6" fill="#C88A4B" fill-opacity="0.25" stroke="#181715" stroke-width="2" />
-            <g id="sketchDetails"></g>
-            <text id="sketchDimsText" x="160" y="198" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="12" font-weight="600" fill="#524E4A">32 × 24 × 10 cm</text>
-          </svg>
+          <div id="threeViewport" class="three-viewport" aria-label="Interaktīvs 3D izstrādājuma makets"></div>
+          <div class="sketch-caption">
+            <span id="sketchDimsText">32 × 24 × 10 cm</span>
+            <span>Velciet, lai pagrieztu</span>
+          </div>
         </div>
 
         <div class="price-box">
@@ -558,7 +594,10 @@
   </footer>
 </div>
 
-<script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
 (function() {
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw9XoIrrplIeU1ygGT11zO83InJHR1j3k9KaDD6Xubr-k421aKMO0dpYUNuCunQdeSrGw/exec";
 
@@ -572,6 +611,7 @@
     dimL: document.getElementById("dimL"),
     dimW: document.getElementById("dimW"),
     dimD: document.getElementById("dimD"),
+    leatherTone: document.getElementById("leatherTone"),
     liningType: document.getElementById("liningType"),
     patternMode: document.getElementById("patternMode"),
     needPrototype: document.getElementById("needPrototype"),
@@ -584,13 +624,11 @@
     snapsQty: document.getElementById("snapsQty"),
     rivetsQty: document.getElementById("rivetsQty"),
     eyeletsQty: document.getElementById("eyeletsQty"),
+    threeViewport: document.getElementById("threeViewport"),
+    sketchDimsText: document.getElementById("sketchDimsText"),
     priceRange: document.getElementById("priceRange"),
     areaInfo: document.getElementById("areaInfo"),
     breakdownList: document.getElementById("breakdownList"),
-    sketchBody: document.getElementById("sketchBody"),
-    sketchHandles: document.getElementById("sketchHandles"),
-    sketchDetails: document.getElementById("sketchDetails"),
-    sketchDimsText: document.getElementById("sketchDimsText"),
     copySpecBtn: document.getElementById("copySpecBtn"),
     waSpecLink: document.getElementById("waSpecLink"),
     leadForm: document.getElementById("calcLeadForm"),
@@ -600,6 +638,172 @@
     cSubmitBtn: document.getElementById("cSubmitBtn"),
     cFormStatus: document.getElementById("cFormStatus")
   };
+
+  function createGrainTexture() {
+    const canvas = document.createElement("canvas");
+    canvas.width = 256;
+    canvas.height = 256;
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#E8E2D8";
+    ctx.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < 4500; i++) {
+      const x = Math.random() * 256;
+      const y = Math.random() * 256;
+      const r = 0.6 + Math.random() * 1.4;
+      const shade = Math.random() > 0.5 ? "rgba(255,255,255,0.14)" : "rgba(35,24,15,0.14)";
+      ctx.fillStyle = shade;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(2, 2);
+    return tex;
+  }
+
+  const grainTex = createGrainTexture();
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(
+    38,
+    (els.threeViewport.clientWidth || 360) / (els.threeViewport.clientHeight || 250),
+    0.1,
+    100
+  );
+  camera.position.set(3.2, 2.2, 4.4);
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(els.threeViewport.clientWidth || 360, els.threeViewport.clientHeight || 250);
+  renderer.shadowMap.enabled = true;
+  els.threeViewport.appendChild(renderer.domElement);
+
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.target.set(0, 0.3, 0);
+
+  scene.add(new THREE.AmbientLight(0xffffff, 0.85));
+  const dirLight = new THREE.DirectionalLight(0xfff5e4, 1.35);
+  dirLight.position.set(4, 6, 5);
+  dirLight.castShadow = true;
+  scene.add(dirLight);
+  const rimLight = new THREE.DirectionalLight(0xc88a4b, 0.55);
+  rimLight.position.set(-4, 2, -3);
+  scene.add(rimLight);
+
+  const bagGroup = new THREE.Group();
+  scene.add(bagGroup);
+
+  const toneHex = {
+    cognac: 0x9c5a28,
+    green: 0x234736,
+    black: 0x22201e,
+    espresso: 0x4b2e1d
+  };
+
+  function rebuild3D(L, W, D, handleType, hasWrist, hasZip, pocketCount, toneKey) {
+    while (bagGroup.children.length > 0) {
+      const obj = bagGroup.children[0];
+      bagGroup.remove(obj);
+      if (obj.geometry) obj.geometry.dispose();
+    }
+
+    const sx = Math.max(0.7, Math.min(2.8, L / 18));
+    const sy = Math.max(0.6, Math.min(2.4, W / 18));
+    const sz = Math.max(0.25, Math.min(1.4, D / 12));
+
+    const leatherMat = new THREE.MeshStandardMaterial({
+      color: toneHex[toneKey] || toneHex.cognac,
+      map: grainTex,
+      bumpMap: grainTex,
+      bumpScale: 0.015,
+      roughness: 0.62,
+      metalness: 0.06
+    });
+
+    const hardwareMat = new THREE.MeshStandardMaterial({
+      color: 0xd4af6a,
+      roughness: 0.28,
+      metalness: 0.85
+    });
+
+    const darkEdgeMat = new THREE.MeshStandardMaterial({
+      color: 0x241810,
+      roughness: 0.75
+    });
+
+    const bodyGeo = new THREE.BoxGeometry(sx, sy, sz);
+    const bodyMesh = new THREE.Mesh(bodyGeo, leatherMat);
+    bodyMesh.position.y = sy / 2;
+    bodyMesh.castShadow = true;
+    bagGroup.add(bodyMesh);
+
+    if (hasZip) {
+      const zipGeo = new THREE.BoxGeometry(sx * 0.92, 0.035, sz * 0.22);
+      const zipMesh = new THREE.Mesh(zipGeo, hardwareMat);
+      zipMesh.position.set(0, sy + 0.015, 0);
+      bagGroup.add(zipMesh);
+    }
+
+    if (pocketCount > 0) {
+      const pGeo = new THREE.BoxGeometry(sx * 0.72, sy * 0.45, 0.06);
+      const pMesh = new THREE.Mesh(pGeo, leatherMat);
+      pMesh.position.set(0, sy * 0.42, sz / 2 + 0.03);
+      bagGroup.add(pMesh);
+    }
+
+    if (handleType === "flat" || handleType === "round") {
+      const radius = handleType === "round" ? 0.024 : 0.014;
+      const hHeight = Math.min(0.95, 0.35 + sz * 0.35);
+      const offsetX = Math.min(sx * 0.28, 0.42);
+      [-offsetX, offsetX].forEach(hx => {
+        const curve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(hx - 0.14, sy, 0),
+          new THREE.Vector3(hx - 0.12, sy + hHeight, 0),
+          new THREE.Vector3(hx + 0.12, sy + hHeight, 0),
+          new THREE.Vector3(hx + 0.14, sy, 0)
+        ]);
+        const tubeGeo = new THREE.TubeGeometry(curve, 18, radius, 10, false);
+        const tubeMesh = new THREE.Mesh(tubeGeo, handleType === "round" ? darkEdgeMat : leatherMat);
+        bagGroup.add(tubeMesh);
+      });
+    } else if (handleType === "crossbody") {
+      const strapCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-sx * 0.48, sy * 0.85, 0),
+        new THREE.Vector3(0, sy + 1.15, 0),
+        new THREE.Vector3(sx * 0.48, sy * 0.85, 0)
+      ]);
+      const strapGeo = new THREE.TubeGeometry(strapCurve, 24, 0.022, 8, false);
+      bagGroup.add(new THREE.Mesh(strapGeo, leatherMat));
+    }
+
+    if (hasWrist) {
+      const wristCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(sx / 2, sy * 0.85, 0),
+        new THREE.Vector3(sx / 2 + 0.24, sy * 0.72, 0),
+        new THREE.Vector3(sx / 2 + 0.24, sy * 0.52, 0),
+        new THREE.Vector3(sx / 2, sy * 0.45, 0)
+      ]);
+      const wristGeo = new THREE.TubeGeometry(wristCurve, 14, 0.018, 8, false);
+      bagGroup.add(new THREE.Mesh(wristGeo, darkEdgeMat));
+    }
+  }
+
+  function animate() {
+    requestAnimationFrame(animate);
+    controls.update();
+    renderer.render(scene, camera);
+  }
+  animate();
+
+  window.addEventListener("resize", () => {
+    const w = els.threeViewport.clientWidth || 360;
+    const h = els.threeViewport.clientHeight || 250;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
+  });
 
   function num(input, fallback, minVal) {
     const v = parseFloat(input.value);
@@ -740,45 +944,22 @@
 
     els.priceRange.textContent = `€${minPrice} – €${maxPrice}`;
     els.areaInfo.textContent = `Pamatāda: €40/m² • Odere: €15/m² • Izvērtums: ~${areaM2.toFixed(2)} m²`;
+    els.sketchDimsText.textContent = `${L} × ${W} × ${D} cm`;
 
     els.breakdownList.innerHTML = items.map(it =>
       `<li><span>${it.label}</span><span>~€${it.val}</span></li>`
     ).join("");
 
-    const rectW = Math.min(180, Math.max(85, Math.round(L * 4.2)));
-    const rectH = Math.min(115, Math.max(60, Math.round(W * 3.5)));
-    const x = Math.round((320 - rectW) / 2);
-    const y = Math.round(175 - rectH);
-
-    els.sketchBody.setAttribute("x", x);
-    els.sketchBody.setAttribute("y", y);
-    els.sketchBody.setAttribute("width", rectW);
-    els.sketchBody.setAttribute("height", rectH);
-
-    let handlesSvg = "";
-    if (els.handleType.value === "flat" || els.handleType.value === "round") {
-      const hLift = Math.min(42, Math.max(18, Math.round(D * 2.4)));
-      handlesSvg += `<path d="M ${x + 22} ${y} C ${x + 22} ${y - hLift}, ${x + 56} ${y - hLift}, ${x + 56} ${y}" />`;
-      handlesSvg += `<path d="M ${x + rectW - 56} ${y} C ${x + rectW - 56} ${y - hLift}, ${x + rectW - 22} ${y - hLift}, ${x + rectW - 22} ${y}" />`;
-    } else if (els.handleType.value === "crossbody") {
-      handlesSvg += `<path d="M ${x + 10} ${y} Q 160 15 ${x + rectW - 10} ${y}" stroke-dasharray="5 3" />`;
-    }
-    els.sketchHandles.innerHTML = handlesSvg;
-
-    let detailsSvg = "";
-    if (els.mainZip.value !== "none") {
-      detailsSvg += `<line x1="${x + 12}" y1="${y + 10}" x2="${x + rectW - 12}" y2="${y + 10}" stroke="#181715" stroke-width="1.5" stroke-dasharray="4 2" />`;
-    }
-    if (state.flatPocket + state.zipFlatPocket + state.zip3dPocket > 0) {
-      const pw = Math.min(70, Math.round(rectW * 0.45));
-      const ph = Math.min(42, Math.round(rectH * 0.42));
-      detailsSvg += `<rect x="${x + 14}" y="${y + rectH - ph - 12}" width="${pw}" height="${ph}" rx="3" fill="#FFFFFF" fill-opacity="0.65" stroke="#9E652B" stroke-width="1.2" />`;
-    }
-    if (els.wristStrap.checked) {
-      detailsSvg += `<path d="M ${x + rectW} ${y + 16} q 16 8 0 18" fill="none" stroke="#9E652B" stroke-width="2.5" />`;
-    }
-    els.sketchDetails.innerHTML = detailsSvg;
-    els.sketchDimsText.textContent = `${L} × ${W} × ${D} cm`;
+    rebuild3D(
+      L,
+      W,
+      D,
+      els.handleType.value,
+      els.wristStrap.checked,
+      els.mainZip.value !== "none",
+      state.flatPocket + state.zipFlatPocket + state.zip3dPocket,
+      els.leatherTone.value
+    );
 
     const calcData = {
       L, W, D, stitchLabel, edgeLabel, liningLabel,
@@ -800,7 +981,7 @@
   });
 
   [
-    els.dimL, els.dimW, els.dimD, els.liningType, els.patternMode,
+    els.dimL, els.dimW, els.dimD, els.leatherTone, els.liningType, els.patternMode,
     els.needPrototype, els.stitchType, els.edgeType, els.mainZip,
     els.extraZips, els.handleType, els.wristStrap, els.snapsQty,
     els.rivetsQty, els.eyeletsQty
@@ -830,7 +1011,7 @@
     const payload = {
       name: els.cName.value.trim(),
       contact: els.cContact.value.trim(),
-      service: "Kalkulators — Izgatavošana pēc pasūtījuma",
+      service: "3D Kalkulators — Izgatavošana pēc pasūtījuma",
       message: fullMsg
     };
 
