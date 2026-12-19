@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JG Leather — Izstrādājuma kalkulators un 3D konstruktors | Jaroslavs Gavars</title>
+  <meta name="description" content="JG Leather izstrādājuma kalkulators un interaktīvs 3D konstruktors: soma, maks, mugursoma, ceļojuma soma vai portfelis.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <style>
+    :root { --bg-color:#FAF8F5; --card-bg:#FFFFFF; --text-main:#181715; --text-muted:#524E4A; --accent:#C88A4B; --accent-dark:#9E652B; --border:#E2D9CE; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background-color:var(--bg-color); color:var(--text-main); font-family:'Montserrat',sans-serif; line-height:1.6; padding-bottom:60px; position:relative; min-height:100vh; }
+    body::before { content:""; position:fixed; inset:0; background-color:var(--bg-color); background-image:url('image_2.jpeg'); background-size:100% auto; background-position:center 30%; background-repeat:no-repeat; z-index:0; pointer-events:none; }
+    .container { position:relative; z-index:1; max-width:1080px; margin:0 auto; padding:36px 20px; }
+    .top-nav { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:24px; padding:14px 20px; background-color:rgba(255,255,255,0.84); border:1px solid var(--border); border-radius:8px; box-shadow:0 6px 18px rgba(24,23,21,0.08); }
+    .nav-brand { font-family:'Cormorant Garamond',serif; font-size:1.45rem; font-weight:700; letter-spacing:1.5px; color:var(--text-main); text-decoration:none; }
+    .nav-actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+    .lang-switcher { display:inline-flex; gap:6px; }
+    .lang-link { font-size:0.78rem; font-weight:600; letter-spacing:1.2px; text-decoration:none; padding:6px 10px; border-radius:4px; border:1px solid var(--border); color:var(--text-muted); background-color:var(--card-bg); }
+    .lang-link.active { background-color:var(--accent); border-color:var(--accent); color:#FFFFFF; }
+    .btn { display:inline-block; padding:10px 18px; font-size:0.78rem; text-transform:uppercase; letter-spacing:1.2px; text-decoration:none; border-radius:4px; font-weight:600; transition:all 0.2s ease; cursor:pointer; font-family:'Montserrat',sans-serif; }
+    .btn-primary { background-color:var(--accent); color:#FFFFFF; border:1px solid var(--accent); }
+    .btn-primary:hover { background-color:var(--accent-dark); border-color:var(--accent-dark); }
+    .btn-outline { background-color:#FFFFFF; color:var(--accent-dark); border:1px solid var(--accent-dark); }
+    .page-header { text-align:center; margin-bottom:28px; padding:28px 22px; background-color:rgba(255,255,255,0.82); border:1px solid var(--border); border-radius:8px; }
+    .page-header h1 { font-family:'Cormorant Garamond',serif; font-size:2.5rem; margin-bottom:6px; }
+    .page-header .subtitle { font-size:0.85rem; text-transform:uppercase; letter-spacing:2px; color:var(--accent-dark); font-weight:600; margin-bottom:10px; }
+    .builder-layout { display:grid; grid-template-columns:1.35fr 0.95fr; gap:24px; align-items:start; }
+    section.panel { background-color:rgba(255,255,255,0.84); border:1px solid var(--border); border-radius:8px; padding:24px; margin-bottom:22px; }
+    .section-title { font-family:'Cormorant Garamond',serif; font-size:1.65rem; color:var(--accent-dark); margin-bottom:16px; border-left:3px solid var(--accent); padding-left:12px; }
+    .grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+    .grid-2 { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+    .field { display:flex; flex-direction:column; margin-bottom:14px; }
+    .field label { font-size:0.78rem; text-transform:uppercase; letter-spacing:0.8px; color:var(--text-muted); font-weight:600; margin-bottom:6px; }
+    .field input, .field select, .field textarea { width:100%; background:#FFF; border:1px solid #CFC5B8; border-radius:4px; padding:10px 12px; font-family:'Montserrat',sans-serif; font-size:0.9rem; }
+    .sub-box { background:#FAF8F5; border:1px solid var(--border); border-radius:6px; padding:14px; margin-bottom:14px; }
+    .counter-row { display:flex; justify-content:space-between; align-items:center; padding:10px 12px; background:var(--card-bg); border:1px solid var(--border); border-radius:6px; margin-bottom:10px; gap:10px; }
+    .counter-meta span { display:block; font-size:0.75rem; color:var(--text-muted); }
+    .counter-controls { display:inline-flex; align-items:center; gap:8px; }
+    .qty-btn { width:30px; height:30px; border:1px solid var(--accent-dark); background:#FFF; color:var(--accent-dark); border-radius:4px; font-weight:700; cursor:pointer; }
+    .check-pill { display:flex; align-items:center; gap:8px; padding:10px 12px; background:var(--card-bg); border:1px solid var(--border); border-radius:6px; font-size:0.85rem; cursor:pointer; margin-bottom:10px; }
+    .summary-sticky { position:sticky; top:20px; }
+    .sketch-box { background:#EFE9DF; border:1px solid var(--border); border-radius:6px; padding:10px; margin-bottom:14px; }
+    .three-viewport { width:100%; height:280px; border-radius:4px; overflow:hidden; background:radial-gradient(circle at 50% 35%, #FAF6F0 0%, #E7DEC9 100%); cursor:grab; }
+    .sketch-caption { display:flex; justify-content:space-between; margin-top:8px; font-size:0.78rem; color:var(--text-muted); }
+    .price-box { background:var(--card-bg); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:6px; padding:16px; margin-bottom:16px; }
+    .price-range { font-family:'Cormorant Garamond',serif; font-size:2.1rem; font-weight:700; color:var(--accent-dark); line-height:1.2; }
+    .breakdown-list { list-style:none; font-size:0.82rem; color:var(--text-muted); margin-bottom:16px; max-height:240px; overflow-y:auto; }
+    .breakdown-list li { display:flex; justify-content:space-between; gap:10px; padding:5px 0; border-bottom:1px dashed var(--border); }
+    .action-stack { display:flex; flex-direction:column; gap:10px; margin-bottom:16px; }
+    .form-status { margin-top:10px; font-size:0.85rem; text-align:center; }
+    .footer { text-align:center; margin-top:28px; font-size:0.85rem; color:var(--text-muted); padding:16px 20px; background:rgba(255,255,255,0.82); border-radius:8px; border:1px solid var(--border); }
+    @media (max-width:900px) { .builder-layout { grid-template-columns:1fr; } .summary-sticky { position:static; } }
+    @media (max-width:640px) { .grid-3, .grid-2 { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<div class="container">
+  <nav class="top-nav">
+    <a href="index.html" class="nav-brand">JG LEATHER</a>
+    <div class="nav-actions">
+      <div class="lang-switcher">
+        <a href="configurator.html" class="lang-link active">LV</a>
+        <a href="configurator-en.html" class="lang-link">EN</a>
+      </div>
+      <a href="index.html" class="btn btn-outline">&larr; Sākumlapa</a>
+      <a href="pricelist.html" class="btn btn-outline">Cenrādis</a>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="subtitle">JG Leather • Rīga</div>
+    <h1>Izstrādājuma kalkulators un 3D konstruktors</h1>
+    <p>Bāzē iekļauta standarta komplektācija (makiem: auduma odere un pamata karšu sloti). Ādas odere un papildu sekcijas (10×10 cm) rēķinās automātiski.</p>
+  </header>
+
+  <div class="builder-layout">
+    <div>
+      <section class="panel">
+        <h2 class="section-title">1. Izstrādājuma veids, izmēri un materiāli</h2>
+        <div class="grid-2">
+          <div class="field">
+            <label for="itemType">Izstrādājuma veids</label>
+            <select id="itemType">
+              <option value="wallet_bifold">Maks Bi-Fold standarts (bāze ~€65, 3 sloti)</option>
+              <option value="wallet_organizer">Maks-organaizers / Tri-Fold (bāze ~€140, 6 sloti)</option>
+              <option value="wallet_zip_1">Zip-Around maks — 1 rāvējslēdzējs (bāze ~€120, 6 sloti)</option>
+              <option value="wallet_zip_2">Zip-Around maks — 2 rāvējslēdzēji (bāze ~€170, 6 sloti)</option>
+              <option value="rework_rebuild">Pāršūšana / restaurācija ar izārdīšanu (dinamiski)</option>
+              <option value="bag" selected>Soma (tote / bucket / satchel / crossbody)</option>
+              <option value="structured_tote">Strukturēta luksusa soma ar atloku (Birkin / Kelly)</option>
+              <option value="backpack">Mugursoma</option>
+              <option value="duffel">Ceļojuma soma (duffel)</option>
+              <option value="briefcase">Darba portfelis</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="leatherTone">Ādas krāsa (3D skats)</label>
+            <select id="leatherTone">
+              <option value="brown" selected>Brūns</option>
+              <option value="black">Melns</option>
+              <option value="beige">Bēšs</option>
+              <option value="white">Balts</option>
+              <option value="blue">Zils</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="field"><label for="dimL">Garums (cm)</label><input type="number" id="dimL" min="5" max="120" value="28"></div>
+          <div class="field"><label for="dimW">Augstums / Platums (cm)</label><input type="number" id="dimW" min="5" max="120" value="24"></div>
+          <div class="field"><label for="dimD">Dziļums (cm)</label><input type="number" id="dimD" min="1" max="50" value="9"></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="liningType">Iekšējā apdare / odere</label>
+            <select id="liningType">
+              <option value="none">Bez oderes</option>
+              <option value="fabric" selected>Oderes audums (bāze makiem / €15/m²)</option>
+              <option value="leather">Oderes āda (+ piemaksa par ādu)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="patternMode">Piegrieztne / avanss (€)</label>
+            <div class="grid-2" style="gap:8px;margin-bottom:0;">
+              <select id="patternMode">
+                <option value="existing">Esoša (€0)</option>
+                <option value="new" selected>Jauna</option>
+              </select>
+              <input type="number" id="depositEur" min="0" max="2000" value="0" placeholder="Avanss €">
+            </div>
+          </div>
+        </div>
+
+        <label class="check-pill"><input type="checkbox" id="needPrototype"><span>Testa prototips (+€65)</span></label>
+      </section>
+
+      <section class="panel">
+        <h2 class="section-title">2. Atloks un konstrukcijas detaļas</h2>
+        <label class="check-pill"><input type="checkbox" id="hasFlap"><span>Papildu atloks / vāks</span></label>
+        <div id="flapDimsRow" class="sub-box grid-2" style="display:none;">
+          <div class="field" style="margin-bottom:0;"><label for="flapW">Platums (cm)</label><input type="number" id="flapW" value="28"></div>
+          <div class="field" style="margin-bottom:0;"><label for="flapH">Augstums (cm)</label><input type="number" id="flapH" value="15"></div>
+        </div>
+        <label class="check-pill"><input type="checkbox" id="hasSangles"><span>Sangles + klošete (+€45)</span></label>
+        <label class="check-pill"><input type="checkbox" id="hasPiping"><span>Kederis / piping (+€35)</span></label>
+        <label class="check-pill" style="margin-bottom:0;"><input type="checkbox" id="hasStiffeners"><span>Pastiprinātāji, gusset / ķīlis un kājiņas (+€35)</span></label>
+      </section>
+
+      <section class="panel">
+        <h2 class="section-title">3. Šuve un malu apstrāde</h2>
+        <div class="grid-2">
+          <div class="field">
+            <label for="stitchType">Šuves veids</label>
+            <select id="stitchType">
+              <option value="machine">Mašīnšuve (×1.0)</option>
+              <option value="saddle" selected>Roku seglu dūriens (×1.4)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="edgeType">Malu apstrāde</label>
+            <select id="edgeType">
+              <option value="included" selected>Bāzes apstrāde (iekļauta makos)</option>
+              <option value="paint_std">Krāsošana standarta (somām €24/m, makiem +€10)</option>
+              <option value="paint_thick">Daudzslāņu / kontrasta mala (pēc perimetra)</option>
+              <option value="fold">Locīta mala (+€28)</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 class="section-title">4. Karšu sloti, kabatas un rāvējslēdzēji</h2>
+        <div class="counter-row">
+          <div class="counter-meta">
+            <strong>Karšu sloti (makos)</strong>
+            <span id="cardSlotsHint">Bi-Fold: 3 bāzē (5×10 cm/slots); &gt;4 sloti = sekcija 10×10 cm</span>
+          </div>
+          <div class="counter-controls">
+            <button type="button" class="qty-btn" data-target="cardSlots" data-delta="-1">−</button>
+            <span id="val-cardSlots">3</span>
+            <button type="button" class="qty-btn" data-target="cardSlots" data-delta="1">+</button>
+          </div>
+        </div>
+        <div class="counter-row"><div><strong>Plakanās kabatas</strong></div><div class="counter-controls"><button type="button" class="qty-btn" data-target="flatPocket" data-delta="-1">−</button><span id="val-flatPocket">1</span><button type="button" class="qty-btn" data-target="flatPocket" data-delta="1">+</button></div></div>
+        <div class="counter-row"><div><strong>Kabatas ar rāvējslēdzēju</strong></div><div class="counter-controls"><button type="button" class="qty-btn" data-target="zipFlatPocket" data-delta="-1">−</button><span id="val-zipFlatPocket">1</span><button type="button" class="qty-btn" data-target="zipFlatPocket" data-delta="1">+</button></div></div>
+        <div class="counter-row"><div><strong>3D kabatas</strong></div><div class="counter-controls"><button type="button" class="qty-btn" data-target="zip3dPocket" data-delta="-1">−</button><span id="val-zip3dPocket">0</span><button type="button" class="qty-btn" data-target="zip3dPocket" data-delta="1">+</button></div></div>
+        <div class="grid-2" style="margin-top:12px;">
+          <div class="field"><label for="mainZip">Galvenais rāvējslēdzējs</label><select id="mainZip"><option value="none">Nav</option><option value="up30">Līdz 30 cm (+€20)</option><option value="30_60" selected>30–60 cm (+€35)</option><option value="over60">Virs 60 cm (+€50)</option></select></div>
+          <div class="field"><label for="extraZips">Papildu rāvējslēdzēji</label><input type="number" id="extraZips" min="0" max="10" value="0"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 class="section-title">5. Furnitūra un rokturi</h2>
+        <div class="field">
+          <label for="hardwareTier">Furnitūras komplekts</label>
+          <select id="hardwareTier">
+            <option value="std" selected>Standarta (€0)</option>
+            <option value="heavy">Dizaina (+€45)</option>
+            <option value="luxury_birkin">Luksusa komplekts (+€105)</option>
+          </select>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label for="handleType">Rokturi / siksna</label><select id="handleType"><option value="none">Bez roktura</option><option value="flat">Plakanie (+€35)</option><option value="round" selected>Apaļie (+€55)</option><option value="round_leather">Ādas serdenis (+€220)</option><option value="crossbody">Pleca siksna (+€40)</option><option value="backpack">Mugursomas (+€55)</option></select></div>
+          <div class="field"><label>&nbsp;</label><label class="check-pill" style="margin-bottom:0;"><input type="checkbox" id="wristStrap"><span>Siksniņa uz rokas (+€15)</span></label></div>
+        </div>
+        <div class="grid-3" style="margin-top:12px;">
+          <div class="field"><label for="snapsQty">Spiedpogas</label><input type="number" id="snapsQty" min="0" max="30" value="0"></div>
+          <div class="field"><label for="rivetsQty">Kniedes</label><input type="number" id="rivetsQty" min="0" max="50" value="4"></div>
+          <div class="field"><label for="eyeletsQty">Luversi</label><input type="number" id="eyeletsQty" min="0" max="50" value="0"></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="summary-sticky">
+      <section class="panel">
+        <h2 class="section-title">3D makets</h2>
+        <div class="sketch-box">
+          <div id="threeViewport" class="three-viewport"></div>
+          <div class="sketch-caption"><span id="sketchDimsText">28 × 24 × 9 cm</span><span>Velciet, lai pagrieztu</span></div>
+        </div>
+        <div class="price-box">
+          <div style="font-size:0.78rem;color:var(--text-muted);font-weight:600;">APTUVENS CENU DIAPAZONS</div>
+          <div class="price-range" id="priceRange">€0 – €0</div>
+          <div style="font-size:0.78rem;color:var(--accent-dark;font-weight:600;" id="dueInfo"></div>
+          <div style="font-size:0.78rem;color:var(--text-muted);" id="areaInfo"></div>
+        </div>
+        <ul class="breakdown-list" id="breakdownList"></ul>
+        <div class="action-stack">
+          <button type="button" id="copySpecBtn" class="btn btn-outline">Kopēt specifikāciju</button>
+          <a id="waSpecLink" href="https://wa.me/37120307655" target="_blank" rel="noopener" class="btn btn-outline">Nosūtīt uz WhatsApp</a>
+        </div>
+        <form id="calcLeadForm">
+          <div class="field"><label for="cName">Vārds *</label><input type="text" id="cName" required></div>
+          <div class="field"><label for="cContact">Kontakti *</label><input type="text" id="cContact" required></div>
+          <div class="field"><label for="cNote">Piezīmes</label><textarea id="cNote" rows="3"></textarea></div>
+          <button type="submit" id="cSubmitBtn" class="btn btn-primary" style="width:100%;">Nosūtīt pieprasījumu</button>
+          <p id="cFormStatus" class="form-status"></p>
+        </form>
+      </section>
+    </div>
+  </div>
+  <footer class="footer">&copy; 2026 JG Leather &bull; Meistars Jaroslavs Gavars.</footer>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+(function() {
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw9XoIrrplIeU1ygGT11zO83InJHR1j3k9KaDD6Xubr-k421aKMO0dpYUNuCunQdeSrGw/exec";
+  const state = { cardSlots: 3, flatPocket: 1, zipFlatPocket: 1, zip3dPocket: 0 };
+
+  const PRESETS = {
+    wallet_bifold:   { L: 11, W: 9,  D: 2,  fixedBase: 65,   baseSlots: 3, slotAreaM2: 0.0050, edgeIncluded: true,  pattern: 0,  handle: "none",     zip: "none",   lining: "fabric",  hwTier: "std",           flap: false, flapW: 10, flapH: 6,  sangles: false, piping: false, stiffeners: false, snaps: 0, rivets: 0, pockets: [1,0,0] },
+    wallet_organizer:{ L: 30, W: 15, D: 3,  fixedBase: 140,  baseSlots: 6, slotAreaM2: 0.0042, edgeIncluded: true,  pattern: 0,  handle: "none",     zip: "none",   lining: "fabric",  hwTier: "std",           flap: true,  flapW: 18, flapH: 10, sangles: false, piping: false, stiffeners: false, snaps: 2, rivets: 0, pockets: [3,1,0] },
+    wallet_zip_1:    { L: 19, W: 10, D: 2.5,fixedBase: 120,  baseSlots: 6, slotAreaM2: 0.0042, edgeIncluded: true,  pattern: 0,  handle: "none",     zip: "up30",   lining: "fabric",  hwTier: "std",           flap: false, flapW: 18, flapH: 9,  sangles: false, piping: false, stiffeners: false, snaps: 0, rivets: 0, pockets: [2,1,0] },
+    wallet_zip_2:    { L: 20, W: 11, D: 4,  fixedBase: 170,  baseSlots: 6, slotAreaM2: 0.0042, edgeIncluded: true,  pattern: 0,  handle: "none",     zip: "over60", lining: "fabric",  hwTier: "std",           flap: false, flapW: 19, flapH: 10, sangles: false, piping: false, stiffeners: false, snaps: 0, rivets: 0, pockets: [3,2,0] },
+    rework_rebuild:  { L: 34, W: 28, D: 12, fixedBase: null, baseSlots: 0, slotAreaM2: 0.0042, reworkMode: true, edgeIncluded: false, pattern: 0, handle: "flat", zip: "none", lining: "none", hwTier: "std", flap: false, flapW: 28, flapH: 15, sangles: false, piping: false, stiffeners: true, snaps: 0, rivets: 0, pockets: [0,0,0], deposit: 50 },
+    bag:             { L: 28, W: 24, D: 9,  fixedBase: null, baseSlots: 0, slotAreaM2: 0.0042, edgeIncluded: false, pattern: 42, baseWork: 75,  handle: "round",    zip: "30_60",  lining: "fabric",  hwTier: "std",           flap: false, flapW: 26, flapH: 14, sangles: false, piping: false, stiffeners: false, snaps: 0, rivets: 4, pockets: [1,1,0] },
+    structured_tote: { L: 30, W: 22, D: 16, fixedBase: null, baseSlots: 0, slotAreaM2: 0.0042, edgeIncluded: false, pattern: 50, baseWork: 235, handle: "round",    zip: "none",   lining: "leather", hwTier: "luxury_birkin", flap: true,  flapW: 29, flapH: 15, sangles: true,  piping: true,  stiffeners: true,  snaps: 0, rivets: 4, pockets: [1,1,0] },
+    backpack:        { L: 30, W: 40, D: 14, fixedBase: null, baseSlots: 0, slotAreaM2: 0.0042, edgeIncluded: false, pattern: 65, baseWork: 120, handle: "backpack", zip: "over60", lining: "fabric",  hwTier: "heavy",         flap: false, flapW: 28, flapH: 18, sangles: false, piping: true,  stiffeners: true,  snaps: 2, rivets: 6, pockets: [1,1,0] },
+    duffel:          { L: 48, W: 26, D: 24, fixedBase: null, baseSlots: 0, slotAreaM2: 0.0042, edgeIncluded: false, pattern: 65, baseWork: 130, handle: "round",    zip: "over60", lining: "fabric",  hwTier: "heavy",         flap: false, flapW: 30, flapH: 15, sangles: false, piping: true,  stiffeners: true,  snaps: 2, rivets: 8, pockets: [1,1,0] },
+    briefcase:       { L: 39, W: 29, D: 10, fixedBase: null, baseSlots: 0, slotAreaM2: 0.0042, edgeIncluded: false, pattern: 85, baseWork: 165, handle: "flat",     zip: "none",   lining: "leather", hwTier: "heavy",         flap: true,  flapW: 38, flapH: 18, sangles: false, piping: true,  stiffeners: true,  snaps: 2, rivets: 6, pockets: [1,1,0] }
+  };
+
+  const els = {
+    itemType: document.getElementById("itemType"), dimL: document.getElementById("dimL"), dimW: document.getElementById("dimW"), dimD: document.getElementById("dimD"),
+    leatherTone: document.getElementById("leatherTone"), liningType: document.getElementById("liningType"), patternMode: document.getElementById("patternMode"),
+    depositEur: document.getElementById("depositEur"), needPrototype: document.getElementById("needPrototype"), hasFlap: document.getElementById("hasFlap"),
+    flapDimsRow: document.getElementById("flapDimsRow"), flapW: document.getElementById("flapW"), flapH: document.getElementById("flapH"),
+    hasSangles: document.getElementById("hasSangles"), hasPiping: document.getElementById("hasPiping"), hasStiffeners: document.getElementById("hasStiffeners"),
+    stitchType: document.getElementById("stitchType"), edgeType: document.getElementById("edgeType"), mainZip: document.getElementById("mainZip"),
+    extraZips: document.getElementById("extraZips"), hardwareTier: document.getElementById("hardwareTier"), handleType: document.getElementById("handleType"),
+    wristStrap: document.getElementById("wristStrap"), snapsQty: document.getElementById("snapsQty"), rivetsQty: document.getElementById("rivetsQty"),
+    eyeletsQty: document.getElementById("eyeletsQty"), threeViewport: document.getElementById("threeViewport"), sketchDimsText: document.getElementById("sketchDimsText"),
+    priceRange: document.getElementById("priceRange"), dueInfo: document.getElementById("dueInfo"), areaInfo: document.getElementById("areaInfo"),
+    breakdownList: document.getElementById("breakdownList"), copySpecBtn: document.getElementById("copySpecBtn"), waSpecLink: document.getElementById("waSpecLink"),
+    leadForm: document.getElementById("calcLeadForm"), cName: document.getElementById("cName"), cContact: document.getElementById("cContact"), cNote: document.getElementById("cNote"),
+    cSubmitBtn: document.getElementById("cSubmitBtn"), cFormStatus: document.getElementById("cFormStatus"), cardSlotsHint: document.getElementById("cardSlotsHint")
+  };
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(36, (els.threeViewport.clientWidth || 360) / 280, 0.1, 100);
+  camera.position.set(2.55, 2.25, 3.75);
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setSize(els.threeViewport.clientWidth || 360, 280);
+  els.threeViewport.appendChild(renderer.domElement);
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  scene.add(new THREE.HemisphereLight(0xfffaf2, 0xc9b9a6, 1.05));
+  const dirLight = new THREE.DirectionalLight(0xfff4e0, 1.45);
+  dirLight.position.set(3.5, 5.5, 4.5);
+  scene.add(dirLight);
+  const bagGroup = new THREE.Group();
+  scene.add(bagGroup);
+
+  const toneHex = { black:0x2d2b29, brown:0x6b3e21, beige:0xd4be9c, white:0xf0ece3, blue:0x1f3a5c };
+  function rebuild3D(itemType, L, W, D, toneKey) {
+    while (bagGroup.children.length) bagGroup.remove(bagGroup.children[0]);
+    const mat = new THREE.MeshStandardMaterial({ color: toneHex[toneKey] || 0x6b3e21, roughness: 0.5 });
+    const isWallet = itemType.startsWith("wallet_");
+    const sx = isWallet ? Math.min(1.8, L / 14) : Math.max(0.75, Math.min(2.6, L / 18));
+    const sy = isWallet ? Math.min(1.2, W / 12) : Math.max(0.65, Math.min(2.3, W / 18));
+    const sz = isWallet ? Math.min(0.45, D / 8) : Math.max(0.24, Math.min(1.35, D / 13));
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), mat);
+    mesh.position.y = sy / 2;
+    bagGroup.add(mesh);
+    controls.target.set(0, sy / 2, 0);
+  }
+  (function animate(){ requestAnimationFrame(animate); controls.update(); renderer.render(scene, camera); })();
+
+  function num(el, fb, min) { const v = parseFloat(el.value); return isNaN(v) ? fb : (typeof min === "number" ? Math.max(min, v) : v); }
+
+  function applyPreset(key) {
+    const p = PRESETS[key] || PRESETS.bag;
+    els.dimL.value = p.L; els.dimW.value = p.W; els.dimD.value = p.D;
+    els.handleType.value = p.handle; els.mainZip.value = p.zip; els.liningType.value = p.lining;
+    els.hardwareTier.value = p.hwTier; els.hasFlap.checked = p.flap; els.flapW.value = p.flapW; els.flapH.value = p.flapH;
+    els.hasSangles.checked = p.sangles; els.hasPiping.checked = p.piping; els.hasStiffeners.checked = p.stiffeners;
+    els.snapsQty.value = p.snaps; els.rivetsQty.value = p.rivets;
+    els.edgeType.value = p.edgeIncluded ? "included" : "paint_std";
+    if (typeof p.deposit === "number") els.depositEur.value = p.deposit;
+    state.cardSlots = p.baseSlots || 0;
+    [state.flatPocket, state.zipFlatPocket, state.zip3dPocket] = p.pockets;
+    document.getElementById("val-cardSlots").textContent = state.cardSlots;
+    document.getElementById("val-flatPocket").textContent = state.flatPocket;
+    document.getElementById("val-zipFlatPocket").textContent = state.zipFlatPocket;
+    document.getElementById("val-zip3dPocket").textContent = state.zip3dPocket;
+    els.cardSlotsHint.textContent = key === "wallet_bifold"
+      ? "Bi-Fold: 3 bāzē (5×10 cm/slots); >4 sloti = sekcija 10×10 cm"
+      : "Long/Organizer/Zip: 6 bāzē (7×6 cm/slots); >4 sloti = sekcija 10×10 cm";
+  }
+
+  function calculate() {
+    const key = els.itemType.value;
+    const p = PRESETS[key] || PRESETS.bag;
+    const isWallet = key.startsWith("wallet_");
+    const isRework = key === "rework_rebuild";
+    const L = num(els.dimL, p.L, 5), W = num(els.dimW, p.W, 5), D = num(els.dimD, p.D, 1);
+    els.flapDimsRow.style.display = els.hasFlap.checked ? "grid" : "none";
+    const stitchMult = els.stitchType.value === "saddle" ? 1.4 : 1.0;
+
+    const lM = L / 100, wM = W / 100, dM = D / 100;
+    const areaM2 = Math.max(0.05, (2 * lM * wM + 2 * (lM + wM) * dM) * 1.25);
+    const perimeterM = Math.max(0.4, (2 * (lM + wM) + 2 * dM));
+
+    const items = [];
+    let total = 0;
+
+    if (isRework) {
+      const isBagRework = (L * W) > 450;
+      const baseDisassembly = isBagRework ? 110 : 65;
+      const dimWork = Math.round(perimeterM * (isBagRework ? 48 : 35) * (els.stitchType.value === "saddle" ? 1.18 : 1.0));
+      items.push({ label: isBagRework ? "Izārdīšana (soma)" : "Izārdīšana (maks)", val: baseDisassembly });
+      items.push({ label: `Pārkrošana (${L}×${W}×${D} cm)`, val: dimWork });
+      total += baseDisassembly + dimWork;
+      if (els.hasStiffeners.checked) { items.push({ label: "Gusset / ķīlis + pamatne", val: 38 }); total += 38; }
+    } else if (p.fixedBase !== null) {
+      const base = Math.round(p.fixedBase * (els.stitchType.value === "saddle" ? 1.12 : 1.0));
+      items.push({ label: `Bāze (auduma odere, ${p.baseSlots} sloti)`, val: base });
+      total += base;
+    } else {
+      const leatherCost = Math.round(areaM2 * 40);
+      const workCost = Math.round((p.baseWork + areaM2 * 115) * stitchMult);
+      items.push({ label: `Pamatāda (~${areaM2.toFixed(2)} m²)`, val: leatherCost });
+      items.push({ label: `Šūšana un salikšana (×${stitchMult})`, val: workCost });
+      total += leatherCost + workCost;
+    }
+
+    // Подкладка: в кошельках кожа даёт ощутимую надбавку, ткань в базе
+    if (els.liningType.value === "leather") {
+      const addLeather = isWallet ? Math.max(18, Math.round(areaM2 * 95)) : Math.max(12, Math.round(areaM2 * 45));
+      items.push({ label: "Oderes āda (piemaksa)", val: addLeather });
+      total += addLeather;
+    } else if (!isWallet && els.liningType.value === "fabric") {
+      const addFab = Math.max(5, Math.round(areaM2 * 15));
+      items.push({ label: "Oderes audums", val: addFab });
+      total += addFab;
+    }
+
+    // Слоты под карты и секции 10×10 см
+    if (isWallet && state.cardSlots > p.baseSlots) {
+      const extraSlots = state.cardSlots - p.baseSlots;
+      const extraHideM2 = extraSlots * p.slotAreaM2;
+      const sectionsNeeded = state.cardSlots > 4 ? Math.ceil((state.cardSlots - 4) / 3) : 0;
+      const sectionHideM2 = sectionsNeeded * 0.01; // 10×10 cm
+      const slotCost = Math.round((extraHideM2 + sectionHideM2) * 1400 + sectionsNeeded * 12);
+      const lbl = sectionsNeeded > 0
+        ? `Papildu sloti (+${extraSlots}) + ${sectionsNeeded}× sekcija 10×10 cm`
+        : `Papildu sloti (+${extraSlots})`;
+      items.push({ label: lbl, val: slotCost });
+      total += slotCost;
+    }
+
+    if (!isRework && els.patternMode.value === "new" && p.pattern > 0) { items.push({ label: "Jauna piegrieztne", val: p.pattern }); total += p.pattern; }
+    if (els.needPrototype.checked) { items.push({ label: "Testa prototips", val: 65 }); total += 65; }
+
+    const edgeKey = els.edgeType.value;
+    if (edgeKey === "paint_std" && !isWallet) {
+      const c = Math.round(perimeterM * (isRework ? 18 : 24));
+      items.push({ label: `Malu krāsošana (~${perimeterM.toFixed(1)} m)`, val: c }); total += c;
+    } else if (edgeKey === "paint_std" && isWallet) {
+      items.push({ label: "Malu krāsošana (pielāgota)", val: 10 }); total += 10;
+    } else if (edgeKey === "paint_thick") {
+      const c = isWallet ? 16 : Math.round(16 + perimeterM * 10);
+      items.push({ label: "Daudzslāņu / kontrasta mala", val: c }); total += c;
+    } else if (edgeKey === "fold") {
+      items.push({ label: "Locīta mala", val: 28 }); total += 28;
+    }
+
+    const zipMap = { none: 0, up30: 20, "30_60": 35, over60: 50 };
+    const mainZip = zipMap[els.mainZip.value] || 0;
+    const extraZip = num(els.extraZips, 0, 0) * 20;
+    if (mainZip + extraZip > 0) { items.push({ label: "Rāvējslēdzēji", val: mainZip + extraZip }); total += mainZip + extraZip; }
+
+    const hwMap = { std: 0, heavy: 45, luxury_birkin: 105 };
+    const hw = hwMap[els.hardwareTier.value] || 0;
+    if (hw > 0) { items.push({ label: "Furnitūras komplekts", val: hw }); total += hw; }
+
+    const handleMap = { none: 0, flat: 35, round: 55, round_leather: 220, crossbody: 40, backpack: 55 };
+    const hCost = (isRework ? 0 : (handleMap[els.handleType.value] || 0)) + (els.wristStrap.checked ? 15 : 0);
+    if (hCost > 0) { items.push({ label: "Rokturi / siksna", val: hCost }); total += hCost; }
+
+    const minP = Math.max(45, Math.round(total * 0.95));
+    const maxP = Math.max(minP + 15, Math.round(total * 1.1));
+    const deposit = num(els.depositEur, 0, 0);
+    const dueMin = Math.max(0, minP - deposit);
+    const dueMax = Math.max(0, maxP - deposit);
+
+    els.priceRange.textContent = `€${minP} – €${maxP}`;
+    els.dueInfo.textContent = deposit > 0 ? `Avanss: €${deposit} • Atlikums: €${dueMin} – €${dueMax}` : "";
+    els.areaInfo.textContent = isWallet ? `Sloti: ${state.cardSlots} • Odere: ${els.liningType.value}` : `Pamatāda: €40/m² • ~${areaM2.toFixed(2)} m²`;
+    els.sketchDimsText.textContent = `${L} × ${W} × ${D} cm`;
+    els.breakdownList.innerHTML = items.map(i => `<li><span>${i.label}</span><span>~€${i.val}</span></li>`).join("");
+
+    rebuild3D(key, L, W, D, els.leatherTone.value);
+    const spec = `${els.itemType.options[els.itemType.selectedIndex].text}\n${L}×${W}×${D} cm | sloti: ${state.cardSlots} | odere: ${els.liningType.value}\n€${minP}–€${maxP}` + (deposit > 0 ? `\nAvanss: €${deposit}, atlikums: €${dueMin}–€${dueMax}` : "");
+    els.waSpecLink.href = "https://wa.me/37120307655?text=" + encodeURIComponent(spec);
+    return spec;
+  }
+
+  els.itemType.addEventListener("change", () => { applyPreset(els.itemType.value); calculate(); });
+  document.querySelectorAll(".qty-btn").forEach(b => b.addEventListener("click", () => {
+    const k = b.dataset.target;
+    const maxV = k === "cardSlots" ? 20 : 10;
+    state[k] = Math.max(0, Math.min(maxV, state[k] + parseInt(b.dataset.delta, 10)));
+    document.getElementById("val-" + k).textContent = state[k];
+    calculate();
+  }));
+  [els.dimL, els.dimW, els.dimD, els.leatherTone, els.liningType, els.patternMode, els.depositEur, els.needPrototype, els.hasFlap, els.flapW, els.flapH, els.hasSangles, els.hasPiping, els.hasStiffeners, els.stitchType, els.edgeType, els.mainZip, els.extraZips, els.hardwareTier, els.handleType, els.wristStrap, els.snapsQty, els.rivetsQty, els.eyeletsQty]
+    .forEach(el => { el.addEventListener("input", calculate); el.addEventListener("change", calculate); });
+
+  els.copySpecBtn.addEventListener("click", () => navigator.clipboard?.writeText(calculate()));
+  els.leadForm.addEventListener("submit", e => {
+    e.preventDefault();
+    const spec = calculate();
+    els.cFormStatus.textContent = "Nosūtīšana...";
+    fetch(SCRIPT_URL, { method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify({ name:els.cName.value, contact:els.cContact.value, service:"3D Kalkulators LV", message:spec + "\n" + els.cNote.value }) })
+      .then(() => { els.cFormStatus.textContent = "Paldies! Pieprasījums nosūtīts."; els.leadForm.reset(); });
+  });
+
+  applyPreset(els.itemType.value);
+  calculate();
+})();
+</script>
+</body>
+</html>
